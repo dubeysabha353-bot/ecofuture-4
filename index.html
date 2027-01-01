@@ -1,0 +1,3787 @@
+<!DOCTYPE html>
+< lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b17">
+
+<title>EcoFuture 4.0 | A Better Future for Our Planet</title>
+
+<meta name="description" content="Explore our planet, environmental knowledge, climate information, wildlife, biodiversity and sustainable solutions with EcoFuture 4.0.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#061713;
+--panel:#0c241d;
+--green:#00d68f;
+--mint:#9af5cb;
+--gold:#d5bd7b;
+--text:#f2fff8;
+--muted:#a1b9ad;
+}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden;
+}
+h1,h2,h3,.logo{font-family:'Outfit',sans-serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+nav{
+position:sticky;top:0;z-index:1000;
+display:flex;align-items:center;justify-content:space-between;
+padding:16px 6%;
+background:#061713ed;
+border-bottom:1px solid #ffffff12;
+backdrop-filter:blur(18px);
+}
+.logo{font-size:23px;font-weight:800;color:var(--mint)}
+.logo span{color:var(--green)}
+.navlinks{display:flex;gap:23px;align-items:center}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--green)}
+.navbtn{
+background:var(--green);color:#03251a;
+border:0;border-radius:30px;padding:11px 20px;
+font-weight:800;
+}
+.hero{
+min-height:650px;
+padding:100px 7%;
+display:grid;grid-template-columns:1fr 1fr;
+align-items:center;gap:30px;
+background:
+linear-gradient(90deg,#061713 10%,#061713d9 52%,#06171366),
+url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600') center/cover;
+}
+.tag{
+display:inline-block;border:1px solid #00d68f66;
+color:var(--mint);padding:9px 15px;
+border-radius:30px;font-size:12px;
+letter-spacing:2px;
+}
+.hero h1{
+font-size:clamp(43px,6vw,76px);
+line-height:1.04;margin:25px 0;
+}
+.hero h1 span{color:var(--green)}
+.hero p{color:#bfd3c9;line-height:1.8;max-width:550px}
+.hero-actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.btn{
+padding:14px 23px;border-radius:30px;
+font-weight:700;border:1px solid #00d68f;
+}
+.primary{background:var(--green);color:#03251a}
+.secondary{background:#ffffff0d;color:white}
+.earth{
+width:min(100%,440px);aspect-ratio:1;
+border-radius:50%;margin:auto;
+background:url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000') center/cover;
+box-shadow:0 0 80px #00d68f35,0 0 160px #00d68f12;
+animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+50%{transform:translateY(-17px)}
+}
+.section{padding:85px 7%}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:clamp(30px,4vw,45px)}
+.section-title p{color:var(--muted);margin-top:12px}
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+.card{
+background:linear-gradient(145deg,#103026,#091c17);
+border:1px solid #ffffff12;
+border-radius:20px;overflow:hidden;
+transition:.3s;
+}
+.card:hover{transform:translateY(-7px);border-color:#00d68f77}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-content{padding:22px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted);line-height:1.7}
+.card a{display:inline-block;color:var(--mint);margin-top:16px;font-size:13px}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:15px;margin-top:35px;
+}
+.stat{
+background:#103026;padding:25px;
+border:1px solid #ffffff12;border-radius:17px;
+text-align:center;
+}
+.stat strong{font-size:28px;color:var(--green);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+#earth-map{
+height:420px;border-radius:20px;
+border:1px solid #ffffff22;
+background:#102c24;
+}
+footer{
+padding:45px 7%;text-align:center;
+background:#04110e;border-top:1px solid #ffffff15;
+}
+footer p{color:var(--muted);font-size:13px;line-height:2}
+@media(max-width:850px){
+.navlinks{display:none}
+.hero{grid-template-columns:1fr;text-align:center;padding-top:75px}
+.hero p{margin:auto}
+.hero-actions{justify-content:center}
+.earth{max-width:300px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+.grid{grid-template-columns:1fr}
+.section{padding:65px 5%}
+.hero{padding-left:5%;padding-right:5%}
+}
+</style>
+</head>
+<>
+
+<nav>
+ <div class="logo">Eco<span>Future</span> 4.0</div>
+ <div class="navlinks">
+  <a href="#home">Home</a>
+  <a href="#explore">Explore</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#map">World Map</a>
+ </div>
+ <button class="navbtn" onclick="document.getElementById('account').scrollIntoView()">Sign In</button>
+</nav>
+
+<section class="hero" id="home">
+ <div>
+  <span class="tag">A GLOBAL ENVIRONMENTAL PLATFORM</span>
+  <h1>A Better Future<br>For Our <span>Planet.</span></h1>
+  <p>Discover our beautiful planet, explore environmental knowledge and become part of a global movement for a greener and healthier Earth.</p>
+  <div class="hero-actions">
+   <a href="#explore" class="btn primary">Explore Our Planet →</a>
+   <a href="#dashboard" class="btn secondary">Discover More</a>
+  </div>
+ </div>
+ <div class="earth"></div>
+</section>
+
+<section class="section" id="dashboard">
+ <div class="section-title">
+  <span class="tag">OUR PLANET</span>
+  <h2>Environmental Dashboard</h2>
+  <p>Explore important environmental topics and information.</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>7</strong><span>Continents</span></div>
+  <div class="stat"><strong>5</strong><span>Oceans</span></div>
+  <div class="stat"><strong>∞</strong><span>Nature to Explore</span></div>
+  <div class="stat"><strong>1</strong><span>Planet to Protect</span></div>
+ </div>
+</section>
+
+<section class="section" id="explore">
+ <div class="section-title">
+  <span class="tag">DISCOVER NATURE</span>
+  <h2>Explore Our Living Planet</h2>
+  <p>Learn about the natural world and the challenges it faces.</p>
+ </div>
+ <div class="grid">
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800" alt="Green forest">
+   <div class="card-content"><h3>Forests</h3><p>Discover forests, ecosystems and the importance of protecting trees.</p><a href="#forests">Explore →</a></div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800" alt="Ocean">
+   <div class="card-content"><h3>Oceans</h3><p>Explore marine ecosystems, ocean life and water conservation.</p><a href="#oceans">Explore →</a></div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800" alt="Wildlife">
+   <div class="card-content"><h3>Wildlife</h3><p>Learn about biodiversity and the protection of animal species.</p><a href="#wildlife">Explore →</a></div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="map">
+ <div class="section-title">
+  <span class="tag">GLOBAL EXPLORATION</span>
+  <h2>Our Interactive World</h2>
+  <p>Explore the geography of our planet.</p>
+ </div>
+ <div id="earth-map"></div>
+</section>
+
+<section class="section" id="account">
+ <div class="section-title">
+  <span class="tag">JOIN OUR COMMUNITY</span>
+  <h2>Be Part of EcoFuture</h2>
+  <p>Create an account to access your personal environmental dashboard.</p>
+ </div>
+ <div class="card card-content">
+  <h3>Accounts coming next</h3>
+  <p>Sign up, secure login, user profiles and the admin dashboard will be connected in the next development stages.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">EcoFuture 4.0</div>
+ <p>A Better Future for Our Planet</p>
+ <p>Founded by Sankalp Dubey</p>
+ <p>Founder • Admin • CEO</p>
+ <p>India (BHARAT)</p>
+ <p>© 2027 EcoFuture. All rights reserved.</p>
+</footer>
+
+<script>
+const map=L.map('earth-map').setView([20,0],2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+ attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+[
+ ['Asia',34,100],
+ ['Africa',0,20],
+ ['Europe',52,15],
+ ['North America',45,-100],
+ ['South America',-15,-60],
+ ['Australia',-25,135],
+ ['Antarctica',-80,0]
+].forEach(p=>{
+ L.marker([p[1],p[2]]).addTo(map).bindPopup(p[0]);
+});
+</script>
+<section class="section" id="forests">
+ <div class="section-title">
+  <span class="tag">THE GREEN LUNGS OF EARTH</span>
+  <h2>World of Forests</h2>
+  <p>Discover forests, their ecosystems and why they matter.</p>
+ </div>
+ <div class="grid">
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800" alt="Rainforest">
+   <div class="card-content">
+    <h3>Tropical Rainforests</h3>
+    <p>Warm, wet forests with extraordinary biodiversity. They help regulate climate and support countless species.</p>
+   </div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=800" alt="Forest trees">
+   <div class="card-content">
+    <h3>Temperate Forests</h3>
+    <p>Forests found in regions with distinct seasons, supporting diverse plants, animals and ecosystems.</p>
+   </div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=800" alt="Evergreen forest">
+   <div class="card-content">
+    <h3>Boreal Forests</h3>
+    <p>Large northern forests dominated by coniferous trees, playing an important role in Earth's carbon cycle.</p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="oceans">
+ <div class="section-title">
+  <span class="tag">THE BLUE PLANET</span>
+  <h2>Oceans & Marine Life</h2>
+  <p>Explore the oceans that shape our planet.</p>
+ </div>
+ <div class="grid">
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800" alt="Ocean waves">
+   <div class="card-content">
+    <h3>Ocean Ecosystems</h3>
+    <p>Oceans regulate climate, support marine food webs and provide habitats for countless organisms.</p>
+   </div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=800" alt="Coral reef">
+   <div class="card-content">
+    <h3>Coral Reefs</h3>
+    <p>Coral reefs are highly diverse marine habitats that provide shelter and food for many species.</p>
+   </div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800" alt="Sea turtle">
+   <div class="card-content">
+    <h3>Marine Wildlife</h3>
+    <p>Discover sea turtles, whales, dolphins and other marine animals and the challenges they face.</p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="wildlife">
+ <div class="section-title">
+  <span class="tag">LIFE ON EARTH</span>
+  <h2>Wildlife & Biodiversity</h2>
+  <p>Every species has a role in maintaining healthy ecosystems.</p>
+ </div>
+ <div class="grid">
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800" alt="Wild deer">
+   <div class="card-content">
+    <h3>Wild Animals</h3>
+    <p>Learn about mammals, birds, reptiles, amphibians and their natural habitats.</p>
+   </div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=800" alt="Green plants">
+   <div class="card-content">
+    <h3>Plant Diversity</h3>
+    <p>Explore the importance of plants, native species and healthy natural ecosystems.</p>
+   </div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800" alt="Natural landscape">
+   <div class="card-content">
+    <h3>Protect Biodiversity</h3>
+    <p>Understand habitat loss, conservation and how people can help protect nature.</p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="climate">
+ <div class="section-title">
+  <span class="tag">UNDERSTAND OUR PLANET</span>
+  <h2>Climate & Environmental Challenges</h2>
+  <p>Learn about major environmental issues and possible solutions.</p>
+ </div>
+ <div class="grid">
+  <article class="card"><div class="card-content">
+   <h3>Climate Change</h3>
+   <p>Understand rising global temperatures, greenhouse gases and the effects of a changing climate.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Air Pollution</h3>
+   <p>Explore common air pollutants, their sources and ways to improve air quality.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Water Pollution</h3>
+   <p>Learn how pollution affects rivers, lakes, oceans and the living organisms that depend on them.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Plastic Waste</h3>
+   <p>Discover how plastic waste affects ecosystems and why reducing, reusing and recycling matter.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Deforestation</h3>
+   <p>Understand the causes of forest loss and the importance of forest conservation.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Renewable Energy</h3>
+   <p>Explore solar, wind, hydropower and other renewable energy sources.</p>
+  </div></article>
+ </div>
+</section>
+<section class="section" id="solutions">
+ <div class="section-title">
+  <span class="tag">BUILD A GREENER WORLD</span>
+  <h2>Global Environmental Solutions</h2>
+  <p>Discover practical ideas for a sustainable future.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card"><div class="card-content">
+   <h3>Solar Energy</h3>
+   <p>Solar power converts sunlight into electricity and helps reduce dependence on fossil fuels.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Wind Energy</h3>
+   <p>Wind turbines generate renewable electricity using the natural movement of air.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Water Conservation</h3>
+   <p>Save freshwater through rainwater harvesting, efficient irrigation and responsible daily use.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Waste Management</h3>
+   <p>Reduce waste, reuse useful materials, recycle responsibly and compost organic waste.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Sustainable Agriculture</h3>
+   <p>Explore soil conservation, crop diversity and responsible farming practices.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Green Transportation</h3>
+   <p>Discover walking, cycling, public transport and electric mobility.</p>
+  </div></article>
+ </div>
+</section>
+
+<section class="section" id="continents">
+ <div class="section-title">
+  <span class="tag">EXPLORE THE WORLD</span>
+  <h2>Seven Continents</h2>
+  <p>Discover the geography and natural environments of every continent.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card"><div class="card-content">
+   <h3>Asia</h3>
+   <p>The largest continent, home to diverse landscapes, forests, mountains and ecosystems.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Africa</h3>
+   <p>A continent of deserts, tropical rainforests, grasslands and remarkable wildlife.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>North America</h3>
+   <p>Features vast forests, mountains, lakes, grasslands and Arctic environments.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>South America</h3>
+   <p>Contains the Amazon rainforest, the Andes and some of Earth's richest biodiversity.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Europe</h3>
+   <p>Includes varied climates, forests, rivers, mountains and coastal ecosystems.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Australia</h3>
+   <p>Known for unique wildlife, dry landscapes, forests and the Great Barrier Reef.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Antarctica</h3>
+   <p>A frozen continent that plays an important role in Earth's climate system.</p>
+  </div></article>
+ </div>
+</section>
+
+<section class="section" id="tools">
+ <div class="section-title">
+  <span class="tag">INTERACTIVE LEARNING</span>
+  <h2>Environmental Calculators</h2>
+  <p>Try simple educational tools to understand sustainable choices.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>Daily Water Calculator</h3>
+   <p>Enter your estimated daily water use in litres.</p>
+   <input id="waterInput" type="number" min="0" placeholder="Water used in litres">
+   <button class="navbtn" onclick="calculateWater()">Calculate</button>
+   <p id="waterResult" aria-live="polite">Your result will appear here.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>Electricity Calculator</h3>
+   <p>Enter electricity consumption in kWh.</p>
+   <input id="energyInput" type="number" min="0" placeholder="Electricity in kWh">
+   <button class="navbtn" onclick="calculateEnergy()">Calculate</button>
+   <p id="energyResult" aria-live="polite">Your result will appear here.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>Waste Calculator</h3>
+   <p>Enter the amount of waste you recycle in kg.</p>
+   <input id="wasteInput" type="number" min="0" placeholder="Recycled waste in kg">
+   <button class="navbtn" onclick="calculateWaste()">Calculate</button>
+   <p id="wasteResult" aria-live="polite">Your result will appear here.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="innovation">
+ <div class="section-title">
+  <span class="tag">THE FUTURE OF OUR PLANET</span>
+  <h2>Technology & Innovation</h2>
+  <p>Explore how technology can support environmental protection.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card"><div class="card-content">
+   <h3>Artificial Intelligence</h3>
+   <p>AI can help researchers study environmental patterns, biodiversity and resource use.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Satellite Monitoring</h3>
+   <p>Satellite observations help monitor forests, oceans, land changes and weather patterns.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Smart Cities</h3>
+   <p>Explore cleaner transport, efficient buildings, green spaces and responsible urban planning.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Space & Earth</h3>
+   <p>Discover how space research helps us understand Earth's atmosphere and environment.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Ocean Technology</h3>
+   <p>Learn about tools used to study ocean temperatures, currents and marine ecosystems.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <h3>Green Architecture</h3>
+   <p>Explore energy-efficient buildings, natural lighting and sustainable materials.</p>
+  </div></article>
+ </div>
+</section>
+
+<script>
+function showNumber(id, resultId, label) {
+ const input = document.getElementById(id);
+ const result = document.getElementById(resultId);
+ const value = Number(input.value);
+
+ if (input.value.trim() === "" || !Number.isFinite(value) || value < 0) {
+  result.textContent = "Please enter a valid non-negative number.";
+  return;
+ }
+
+ result.textContent = label + ": " + value.toLocaleString() +
+  " " + (label === "Water use" ? "litres" : label === "Electricity use" ? "kWh" : "kg");
+}
+
+function calculateWater() {
+ showNumber("waterInput", "waterResult", "Water use");
+}
+
+function calculateEnergy() {
+ showNumber("energyInput", "energyResult", "Electricity use");
+}
+
+function calculateWaste() {
+ showNumber("wasteInput", "wasteResult", "Recycled waste");
+}
+</script>accesskey
+<section class="section" id="media">
+ <div class="section-title">
+  <span class="tag">VISUAL PLANET</span>
+  <h2>Environmental Photo Library</h2>
+  <p>Explore the beauty and diversity of our natural world.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900" alt="Sunrise over green landscape">
+   <div class="card-content"><h3>Nature & Landscapes</h3><p>Discover beautiful natural landscapes around the world.</p></div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900" alt="Wildlife in nature">
+   <div class="card-content"><h3>Wildlife Photography</h3><p>Explore animals in their natural habitats.</p></div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900" alt="Ocean waves">
+   <div class="card-content"><h3>Ocean Collection</h3><p>Discover the beauty of oceans and marine environments.</p></div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=900" alt="Forest">
+   <div class="card-content"><h3>Forest Collection</h3><p>Explore forests and their extraordinary ecosystems.</p></div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900" alt="Mountain landscape">
+   <div class="card-content"><h3>Mountain Collection</h3><p>Discover mountains, glaciers and high-altitude environments.</p></div>
+  </article>
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Natural landscape">
+   <div class="card-content"><h3>Earth's Beauty</h3><p>Celebrate the remarkable beauty of our planet.</p></div>
+  </article>
+ </div>
+ <p style="color:var(--muted);text-align:center;margin-top:20px;font-size:12px">Images are loaded from Unsplash. Internet access is required.</p>
+</section>
+
+<section class="section" id="community">
+ <div class="section-title">
+  <span class="tag">ONE PLANET, ONE COMMUNITY</span>
+  <h2>Global Eco Community</h2>
+  <p>Ideas and actions can help build a sustainable future.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌱 Plant for the Planet</h3>
+   <p>Learn about native plants, tree conservation and responsible planting.</p>
+  </article>
+  <article class="card card-content">
+   <h3>💧 Save Water</h3>
+   <p>Share awareness about freshwater conservation and responsible water use.</p>
+  </article>
+  <article class="card card-content">
+   <h3>♻️ Reduce Waste</h3>
+   <p>Encourage reuse, recycling and responsible waste management.</p>
+  </article>
+ </div>
+
+ <div class="card card-content" style="margin-top:22px">
+  <h3>Community Participation</h3>
+  <p>Community accounts, posts, comments and moderation will require a connected backend. This section currently shares environmental action ideas.</p>
+ </div>
+</section>
+
+<section class="section" id="downloads">
+ <div class="section-title">
+  <span class="tag">LEARN & SHARE</span>
+  <h2>Environmental Learning Centre</h2>
+  <p>Useful educational resources for understanding our planet.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>Climate Learning</h3>
+   <p>Study climate change, greenhouse gases and environmental protection.</p>
+   <a href="https://climate.nasa.gov/" target="_blank" rel="noopener">Visit NASA Climate →</a>
+  </article>
+  <article class="card card-content">
+   <h3>Wildlife Learning</h3>
+   <p>Explore biodiversity, conservation and wildlife research.</p>
+   <a href="https://www.worldwildlife.org/" target="_blank" rel="noopener">Visit WWF →</a>
+  </article>
+  <article class="card card-content">
+   <h3>Global Environment</h3>
+   <p>Discover international environmental information and initiatives.</p>
+   <a href="https://www.unep.org/" target="_blank" rel="noopener">Visit UNEP →</a>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-title">
+  <span class="tag">GET IN TOUCH</span>
+  <h2>Contact EcoFuture</h2>
+  <p>Have an idea or suggestion for a greener planet?</p>
+ </div>
+
+ <div class="card card-content">
+  <form onsubmit="sendContact(event)">
+   <label for="contactName">Your name</label>
+   <input id="contactName" type="text" placeholder="Enter your name" required>
+   <label for="contactEmail">Email address</label>
+   <input id="contactEmail" type="email" placeholder="Enter your email" required>
+   <label for="contactMessage">Your message</label>
+   <textarea id="contactMessage" rows="5" placeholder="Write your message..." required></textarea>
+   <button class="navbtn" type="submit">Prepare Email</button>
+   <p id="contactStatus" aria-live="polite">Your email app will open with a prepared message.</p>
+  </form>
+ </div>
+</section>
+
+<section class="section" id="founder">
+ <div class="section-title">
+  <span class="tag">OUR FOUNDER</span>
+  <h2>Meet the Founder</h2>
+  <p>The vision behind EcoFuture 4.0.</p>
+ </div>
+
+ <div class="card card-content">
+  <h3>Sankalp Dubey</h3>
+  <p><strong>Founder • Admin • CEO</strong></p>
+  <p>India (BHARAT)</p>
+  <br>
+  <h3>About Me</h3>
+  <p>Sankalp Dubey is the Founder, CEO and Admin of EcoFuture 4.0. He is passionate about technology, innovation and environmental protection. He aims to use digital technology to spread environmental awareness, share knowledge and encourage people worldwide to take action for a healthier planet.</p>
+  <br>
+  <h3>Our Vision</h3>
+  <p>To build EcoFuture into a leading global environmental platform that connects people, technology and nature. Our vision is to make environmental knowledge accessible to everyone, inspire sustainable living and contribute towards a cleaner, greener and healthier Earth for future generations.</p>
+ </div>
+</section>
+
+<script>
+function sendContact(event) {
+ event.preventDefault();
+
+ const name = document.getElementById("contactName").value.trim();
+ const email = document.getElementById("contactEmail").value.trim();
+ const message = document.getElementById("contactMessage").value.trim();
+ const status = document.getElementById("contactStatus");
+
+ const subject = encodeURIComponent("EcoFuture 4.0 Contact Message");
+ const body = encodeURIComponent(
+  "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+ );
+
+ status.textContent = "Opening your email app...";
+ window.location.href = "mailto:?subject=" + subject + "&body=" + body;
+}
+</script>
+<section class="section" id="search">
+ <div class="section-title">
+  <span class="tag">DISCOVER MORE</span>
+  <h2>EcoFuture Global Search</h2>
+  <p>Find environmental topics across the website.</p>
+ </div>
+ <div class="card card-content">
+  <input id="ecoSearch" type="search" placeholder="Search forests, oceans, climate, wildlife...">
+  <button class="navbtn" onclick="searchEco()">Search</button>
+  <div id="searchResults" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="section" id="language">
+ <div class="section-title">
+  <span class="tag">YOUR LANGUAGE</span>
+  <h2>English & Hindi</h2>
+  <p>Choose your preferred website language.</p>
+ </div>
+ <div class="card card-content">
+  <button class="navbtn" onclick="setEcoLanguage('en')">English</button>
+  <button class="navbtn" onclick="setEcoLanguage('hi')">हिन्दी</button>
+  <p id="languageStatus" style="margin-top:15px">Current language: English</p>
+ </div>
+</section>
+
+<section class="section" id="user-dashboard">
+ <div class="section-title">
+  <span class="tag">YOUR ECO JOURNEY</span>
+  <h2>User Dashboard</h2>
+  <p>A preview of your personal EcoFuture space.</p>
+ </div>
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌱 My Eco Goals</h3>
+   <p>Set personal goals for sustainable living.</p>
+  </article>
+  <article class="card card-content">
+   <h3>📚 My Learning</h3>
+   <p>Keep track of environmental topics you explore.</p>
+  </article>
+  <article class="card card-content">
+   <h3>🌍 My Activity</h3>
+   <p>View your participation and environmental learning activity.</p>
+  </article>
+ </div>
+ <div class="card card-content" style="margin-top:20px">
+  <h3>Dashboard Status</h3>
+  <p id="dashboardStatus">You are viewing the public dashboard preview. Sign in functionality requires a secure authentication service.</p>
+ </div>
+</section>
+
+<section class="section" id="account-system">
+ <div class="section-title">
+  <span class="tag">JOIN ECOFUTURE</span>
+  <h2>Sign In / Create Account</h2>
+  <p>Public environmental information remains available to everyone.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card card-content">
+   <h3>Sign In</h3>
+   <form onsubmit="demoAccount(event,'login')">
+    <label for="loginEmail">Email</label>
+    <input id="loginEmail" type="email" placeholder="Your email" required>
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" placeholder="Your password" required>
+    <button class="navbtn" type="submit">Sign In</button>
+   </form>
+  </div>
+
+  <div class="card card-content">
+   <h3>Create Account</h3>
+   <form onsubmit="demoAccount(event,'signup')">
+    <label for="signupName">Your name</label>
+    <input id="signupName" type="text" placeholder="Your name" required>
+    <label for="signupEmail">Email</label>
+    <input id="signupEmail" type="email" placeholder="Your email" required>
+    <label for="signupPassword">Create password</label>
+    <input id="signupPassword" type="password" placeholder="Create a password" required>
+    <button class="navbtn" type="submit">Create Account</button>
+   </form>
+  </div>
+ </div>
+ <p id="accountStatus" aria-live="polite" style="text-align:center;margin-top:20px;color:var(--mint)">Secure account service will be connected separately.</p>
+</section>
+
+<script>
+const ecoTopics = [
+ {name:"Forests", words:"forest trees rainforest deforestation", link:"#forests"},
+ {name:"Oceans", words:"ocean marine sea coral water", link:"#oceans"},
+ {name:"Wildlife", words:"wildlife animals biodiversity species", link:"#wildlife"},
+ {name:"Climate", words:"climate change greenhouse global warming", link:"#climate"},
+ {name:"Solutions", words:"solar wind recycling sustainable energy", link:"#solutions"},
+ {name:"Continents", words:"asia africa europe australia antarctica", link:"#continents"},
+ {name:"Environmental Tools", words:"calculator water electricity waste", link:"#tools"},
+ {name:"Innovation", words:"technology artificial intelligence satellite space", link:"#innovation"}
+];
+
+function searchEco(){
+ const input = document.getElementById("ecoSearch");
+ const results = document.getElementById("searchResults");
+ const query = input.value.trim().toLowerCase();
+
+ if(!query){
+  results.textContent = "Please enter a topic to search.";
+  return;
+ }
+
+ const matches = ecoTopics.filter(item =>
+  (item.name + " " + item.words).toLowerCase().includes(query)
+ );
+
+ results.innerHTML = matches.length
+  ? matches.map(item => '<p style="margin-top:12px"><a href="' + item.link + '">' + item.name + ' →</a></p>').join("")
+  : "<p style='margin-top:12px'>No matching topic found. Try another keyword.</p>";
+}
+
+function setEcoLanguage(language){
+ const status = document.getElementById("languageStatus");
+
+ if(language === "hi"){
+  document.documentElement.lang = "hi";
+  status.textContent = "चुनी गई भाषा: हिन्दी। कुछ सामग्री अभी अंग्रेज़ी में उपलब्ध है।";
+ }else{
+  document.documentElement.lang = "en";
+  status.textContent = "Current language: English";
+ }
+}
+
+function demoAccount(event, action){
+ event.preventDefault();
+
+ document.getElementById("accountStatus").textContent =
+  action === "login"
+  ? "Sign-in interface ready. Secure authentication backend is not connected yet."
+  : "Registration interface ready. Secure account creation backend is not connected yet.";
+}
+</script>
+<section class="section" id="admin">
+ <div class="section-title">
+  <span class="tag">PLATFORM MANAGEMENT</span>
+  <h2>Admin Dashboard</h2>
+  <p>Management interface for EcoFuture administration.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>👥 User Management</h3>
+   <p>Manage registered users through a secure admin system.</p>
+  </article>
+  <article class="card card-content">
+   <h3>📝 Content Management</h3>
+   <p>Organise environmental articles, educational resources and updates.</p>
+  </article>
+  <article class="card card-content">
+   <h3>📊 Platform Analytics</h3>
+   <p>Review website visits and engagement using privacy-conscious analytics.</p>
+  </article>
+  <article class="card card-content">
+   <h3>🛡️ Security Management</h3>
+   <p>Manage permissions, moderation and security settings.</p>
+  </article>
+ </div>
+
+ <div class="card card-content" style="margin-top:20px">
+  <h3>Administrator Access</h3>
+  <p>This is an admin dashboard preview. Real administrator access must be protected by backend permissions, not a browser-only password.</p>
+ </div>
+</section>
+
+<section class="section" id="notifications">
+ <div class="section-title">
+  <span class="tag">STAY INFORMED</span>
+  <h2>Notifications Centre</h2>
+  <p>Environmental updates and platform announcements.</p>
+ </div>
+
+ <div class="card card-content">
+  <article>
+   <h3>🌱 Nature Awareness</h3>
+   <p>Explore ways to protect biodiversity and natural habitats.</p>
+  </article>
+  <hr style="border-color:#ffffff22;margin:18px 0">
+  <article>
+   <h3>🌍 Climate Education</h3>
+   <p>Learn about climate science and sustainable solutions.</p>
+  </article>
+  <hr style="border-color:#ffffff22;margin:18px 0">
+  <article>
+   <h3>♻️ Sustainable Living</h3>
+   <p>Discover practical ways to reduce waste and conserve resources.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="privacy">
+ <div class="section-title">
+  <span class="tag">TRUST & TRANSPARENCY</span>
+  <h2>Privacy & Security</h2>
+  <p>Protecting users and their information is important.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>Data Protection</h3>
+   <p>Personal information should only be collected when necessary and handled responsibly.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Account Security</h3>
+   <p>Secure authentication and server-side permission checks are required for user accounts.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Privacy Choices</h3>
+   <p>Users should understand what information is collected and how it is used.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Responsible Data Use</h3>
+   <p>Use appropriate safeguards and avoid collecting unnecessary personal information.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="accessibility">
+ <div class="section-title">
+  <span class="tag">OPEN TO EVERYONE</span>
+  <h2>Accessibility & Inclusion</h2>
+  <p>Make environmental knowledge easier for everyone to access.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>Readable Content</h3>
+   <p>Clear headings, readable text and understandable language.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Keyboard Navigation</h3>
+   <p>Support visitors who navigate websites using a keyboard.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Image Descriptions</h3>
+   <p>Use meaningful alternative text to describe informative images.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Mobile Accessibility</h3>
+   <p>Keep content usable across different screen sizes and devices.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="seo">
+ <div class="section-title">
+  <span class="tag">GLOBAL DISCOVERY</span>
+  <h2>Search Engine & Global Reach</h2>
+  <p>Help people discover environmental knowledge online.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>Search Optimisation</h3>
+   <p>Use meaningful page titles, descriptions and organised headings.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Global Access</h3>
+   <p>Make the public website accessible to visitors around the world.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Website Performance</h3>
+   <p>Optimise images, scripts and page loading for a smoother experience.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="future">
+ <div class="section-title">
+  <span class="tag">BEYOND TODAY</span>
+  <h2>Future of EcoFuture</h2>
+  <p>Explore emerging ideas for a healthier planet.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>Virtual Nature Tours</h3>
+   <p>Explore the potential of immersive digital experiences for environmental education.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Environmental AI</h3>
+   <p>Discover responsible AI applications for learning and environmental research.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Biodiversity Research</h3>
+   <p>Explore species information, habitats and conservation research.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Space Research</h3>
+   <p>Learn how satellites and space science help us understand Earth.</p>
+  </article>
+ </div>
+</section>
+<style>
+/* EcoFuture 4.0 Premium Enhancements */
+
+.section-title .tag{
+ display:inline-block;
+ margin-bottom:15px;
+}
+
+.card-content input,
+.card-content textarea{
+ width:100%;
+ margin:12px 0;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #315c4b;
+ background:#071b17;
+ color:#f2fff8;
+ outline:none;
+}
+
+.card-content input:focus,
+.card-content textarea:focus{
+ border-color:var(--green);
+ box-shadow:0 0 0 3px #00d68f20;
+}
+
+.card-content label{
+ display:block;
+ margin-top:12px;
+ color:var(--mint);
+ font-size:14px;
+}
+
+.card-content button{
+ margin-top:12px;
+}
+
+.card-content a{
+ color:var(--mint);
+}
+
+.card-content a:hover{
+ color:var(--green);
+}
+
+.card-content hr{
+ opacity:.5;
+}
+
+#searchResults p{
+ padding:10px;
+ border-bottom:1px solid #ffffff15;
+}
+
+#searchResults a{
+ color:var(--mint);
+}
+
+.section{
+ scroll-margin-top:80px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible{
+ outline:3px solid var(--gold);
+ outline-offset:3px;
+}
+
+@media(max-width:650px){
+ nav{
+  padding:13px 4%;
+ }
+ .logo{
+  font-size:19px;
+ }
+ .navbtn{
+  padding:10px 15px;
+  font-size:12px;
+ }
+ .section{
+  padding:55px 5%;
+ }
+ .card-content{
+  padding:18px;
+ }
+ .hero h1{
+  font-size:43px;
+ }
+ #earth-map{
+  height:330px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,
+ *::before,
+ *::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+
+<section class="section" id="planet-action">
+ <div class="section-title">
+  <span class="tag">TAKE ACTION TODAY</span>
+  <h2>Small Actions, Global Impact</h2>
+  <p>Every responsible choice can contribute to a healthier planet.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌳 Protect Nature</h3>
+   <p>Support habitat conservation and learn about native plants.</p>
+  </article>
+  <article class="card card-content">
+   <h3>💧 Conserve Resources</h3>
+   <p>Use water and energy responsibly in everyday life.</p>
+  </article>
+  <article class="card card-content">
+   <h3>♻️ Reduce Pollution</h3>
+   <p>Choose reusable products and dispose of waste responsibly.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="feedback">
+ <div class="section-title">
+  <span class="tag">HELP US IMPROVE</span>
+  <h2>Website Feedback</h2>
+  <p>Share your suggestions for improving EcoFuture.</p>
+ </div>
+
+ <div class="card card-content">
+  <form onsubmit="submitFeedback(event)">
+   <label for="feedbackType">Feedback type</label>
+   <select id="feedbackType">
+    <option>Suggestion</option>
+    <option>Website issue</option>
+    <option>Content idea</option>
+    <option>Other</option>
+   </select>
+
+   <label for="feedbackText">Your feedback</label>
+   <textarea id="feedbackText" rows="4"
+    placeholder="Write your suggestion..." required></textarea>
+
+   <button class="navbtn" type="submit">Prepare Feedback Email</button>
+   <p id="feedbackStatus" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<script>
+function submitFeedback(event){
+ event.preventDefault();
+
+ const type=document.getElementById("feedbackType").value;
+ const message=document.getElementById("feedbackText").value.trim();
+
+ const subject=encodeURIComponent("EcoFuture 4.0 Feedback");
+ const body=encodeURIComponent(
+  "Feedback type: "+type+"\n\n"+message
+ );
+
+ document.getElementById("feedbackStatus").textContent=
+  "Opening your email app...";
+
+ window.location.href=
+  "mailto:?subject="+subject+"&body="+body;
+}
+</script>
+<section class="section" id="about-ecofuture">
+ <div class="section-title">
+  <span class="tag">ABOUT OUR PLATFORM</span>
+  <h2>About EcoFuture 4.0</h2>
+  <p>A global environmental knowledge and awareness platform.</p>
+ </div>
+
+ <div class="card card-content">
+  <h3>Our Mission</h3>
+  <p>To make environmental knowledge accessible, encourage sustainable living and inspire people to protect our planet.</p>
+
+  <h3 style="margin-top:22px">Our Values</h3>
+  <p>Knowledge • Innovation • Responsibility • Sustainability • Global Cooperation</p>
+
+  <h3 style="margin-top:22px">Our Motto</h3>
+  <p>A Better Future for Our Planet.</p>
+ </div>
+</section>
+
+<section class="section" id="ocean-data">
+ <div class="section-title">
+  <span class="tag">OUR BLUE PLANET</span>
+  <h2>Five Oceans</h2>
+  <p>Discover the five major oceans of Earth.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content"><h3>Pacific Ocean</h3><p>The largest and deepest ocean on Earth.</p></article>
+  <article class="card card-content"><h3>Atlantic Ocean</h3><p>A major ocean between the Americas, Europe and Africa.</p></article>
+  <article class="card card-content"><h3>Indian Ocean</h3><p>An important ocean bordered by Asia, Africa and Australia.</p></article>
+  <article class="card card-content"><h3>Southern Ocean</h3><p>The ocean surrounding Antarctica.</p></article>
+  <article class="card card-content"><h3>Arctic Ocean</h3><p>The smallest ocean, surrounding the Arctic region.</p></article>
+ </div>
+</section>
+
+<section class="section" id="earth-science">
+ <div class="section-title">
+  <span class="tag">UNDERSTAND EARTH</span>
+  <h2>Earth Science</h2>
+  <p>Explore the natural systems that make our planet unique.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content"><h3>Atmosphere</h3><p>The layers of gases surrounding Earth.</p></article>
+  <article class="card card-content"><h3>Hydrosphere</h3><p>All the water found on Earth.</p></article>
+  <article class="card card-content"><h3>Lithosphere</h3><p>Earth's rigid outer layer, including rocks and landforms.</p></article>
+  <article class="card card-content"><h3>Biosphere</h3><p>The global zone where life exists.</p></article>
+  <article class="card card-content"><h3>Climate Systems</h3><p>Interactions between atmosphere, oceans, land and living organisms.</p></article>
+  <article class="card card-content"><h3>Natural Resources</h3><p>Explore renewable and non-renewable resources.</p></article>
+ </div>
+</section>
+
+<script>
+/* EcoFuture 4.0 section navigation */
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+ link.addEventListener("click",function(event){
+  const target=document.querySelector(this.getAttribute("href"));
+  if(target){
+   event.preventDefault();
+   target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+ });
+});
+</script>
+<section class="section" id="research">
+ <div class="section-title">
+  <span class="tag">GLOBAL RESEARCH</span>
+  <h2>Environmental Research Centre</h2>
+  <p>Explore important areas of environmental science and research.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌡️ Climate Research</h3>
+   <p>Understand global temperature trends, climate systems and scientific observations.</p>
+   <a href="https://climate.nasa.gov/" target="_blank" rel="noopener">NASA Climate Research →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌳 Forest Research</h3>
+   <p>Learn about forest ecosystems, deforestation and restoration.</p>
+   <a href="https://www.fao.org/forestry/" target="_blank" rel="noopener">FAO Forestry →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🐾 Biodiversity Research</h3>
+   <p>Explore species diversity, ecosystems and conservation science.</p>
+   <a href="https://www.cbd.int/" target="_blank" rel="noopener">Convention on Biological Diversity →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌊 Ocean Research</h3>
+   <p>Discover ocean observations, marine ecosystems and ocean science.</p>
+   <a href="https://oceanservice.noaa.gov/" target="_blank" rel="noopener">NOAA Ocean Service →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌬️ Air Quality</h3>
+   <p>Understand air pollution, atmospheric monitoring and public information.</p>
+   <a href="https://www.who.int/health-topics/air-pollution" target="_blank" rel="noopener">WHO Air Pollution →</a>
+  </article>
+  <article class="card card-content">
+   <h3>💧 Freshwater Research</h3>
+   <p>Learn about rivers, lakes, groundwater and freshwater conservation.</p>
+   <a href="https://www.unwater.org/" target="_blank" rel="noopener">UN-Water →</a>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="sustainable-development">
+ <div class="section-title">
+  <span class="tag">GLOBAL GOALS</span>
+  <h2>Sustainable Development</h2>
+  <p>Explore global efforts towards a more sustainable future.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>Clean Water</h3>
+   <p>Improve water conservation, sanitation and freshwater access.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Clean Energy</h3>
+   <p>Support access to reliable, sustainable and modern energy.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Sustainable Cities</h3>
+   <p>Encourage inclusive, safe and environmentally responsible cities.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Responsible Consumption</h3>
+   <p>Promote responsible resource use and waste reduction.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Climate Action</h3>
+   <p>Understand climate challenges and support informed action.</p>
+  </article>
+  <article class="card card-content">
+   <h3>Life on Land & Below Water</h3>
+   <p>Protect biodiversity and conserve terrestrial and marine ecosystems.</p>
+  </article>
+ </div>
+</section>
+<section class="section" id="mobile-experience">
+ <div class="section-title">
+  <span class="tag">MADE FOR EVERY DEVICE</span>
+  <h2>Mobile & Digital Experience</h2>
+  <p>Explore EcoFuture across phones, tablets and computers.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>📱 Responsive Design</h3>
+   <p>Layouts adapt to different screen sizes and devices.</p>
+  </article>
+  <article class="card card-content">
+   <h3>⚡ Performance</h3>
+   <p>Optimised layouts and resources help improve loading speed.</p>
+  </article>
+  <article class="card card-content">
+   <h3>🌐 Progressive Web App</h3>
+   <p>Prepare the website for installation as a web app on supported devices.</p>
+  </article>
+  <article class="card card-content">
+   <h3>🔔 Notifications</h3>
+   <p>Future notification support can provide environmental updates with user permission.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="environmental-quiz">
+ <div class="section-title">
+  <span class="tag">TEST YOUR KNOWLEDGE</span>
+  <h2>Environmental Knowledge Quiz</h2>
+  <p>Answer these questions and test what you know about Earth.</p>
+ </div>
+
+ <div class="card card-content">
+  <h3>1. Which gas is a major contributor to human-caused global warming?</h3>
+  <div id="quizOptions">
+   <label><input type="radio" name="quiz1" value="a"> Oxygen</label>
+   <label><input type="radio" name="quiz1" value="b"> Carbon dioxide</label>
+   <label><input type="radio" name="quiz1" value="c"> Helium</label>
+  </div>
+
+  <h3 style="margin-top:25px">2. Which energy source is renewable?</h3>
+  <label><input type="radio" name="quiz2" value="a"> Coal</label>
+  <label><input type="radio" name="quiz2" value="b"> Petroleum</label>
+  <label><input type="radio" name="quiz2" value="c"> Solar energy</label>
+
+  <h3 style="margin-top:25px">3. Which action helps reduce waste?</h3>
+  <label><input type="radio" name="quiz3" value="a"> Reusing materials</label>
+  <label><input type="radio" name="quiz3" value="b"> Littering</label>
+  <label><input type="radio" name="quiz3" value="c"> Burning plastic</label>
+
+  <button class="navbtn" onclick="checkEcoQuiz()">Submit Answers</button>
+  <p id="quizResult" aria-live="polite" style="margin-top:18px"></p>
+ </div>
+</section>
+
+<section class="section" id="site-utilities">
+ <div class="section-title">
+  <span class="tag">WEBSITE UTILITIES</span>
+  <h2>Useful Tools</h2>
+  <p>Simple features for a smoother browsing experience.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🕒 Current Date & Time</h3>
+   <p id="ecoClock">Loading...</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🔝 Back to Top</h3>
+   <p>Return quickly to the beginning of EcoFuture.</p>
+   <button class="navbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top</button>
+  </article>
+
+  <article class="card card-content">
+   <h3>🖨️ Print Page</h3>
+   <p>Print or save supported pages using your browser.</p>
+   <button class="navbtn" onclick="window.print()">Print Website</button>
+  </article>
+ </div>
+</section>
+
+<script>
+function checkEcoQuiz(){
+ const answers = {quiz1:"b",quiz2:"c",quiz3:"a"};
+ let score = 0;
+ let unanswered = false;
+
+ Object.keys(answers).forEach(question=>{
+  const selected = document.querySelector(
+   'input[name="'+question+'"]:checked'
+  );
+
+  if(!selected){
+   unanswered = true;
+  }else if(selected.value === answers[question]){
+   score++;
+  }
+ });
+
+ const result = document.getElementById("quizResult");
+
+ if(unanswered){
+  result.textContent = "Please answer all three questions first.";
+  return;
+ }
+
+ result.textContent =
+  "Your score: "+score+" out of 3. "+
+  (score===3 ? "Excellent work!" : "Keep learning about our planet!");
+}
+
+function updateEcoClock(){
+ const now = new Date();
+ document.getElementById("ecoClock").textContent =
+  now.toLocaleString();
+}
+
+updateEcoClock();
+setInterval(updateEcoClock,1000);
+</script>
+<section class="section" id="global-data">
+ <div class="section-title">
+  <span class="tag">OUR PLANET IN FOCUS</span>
+  <h2>Global Environmental Data Centre</h2>
+  <p>Explore scientific information and trusted environmental data sources.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌡️ Global Temperature</h3>
+   <p>Explore global temperature records and climate indicators.</p>
+   <a href="https://climate.nasa.gov/vital-signs/global-temperature/" target="_blank" rel="noopener">Explore NASA Data →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌊 Sea Level</h3>
+   <p>Learn about sea-level changes and satellite observations.</p>
+   <a href="https://sealevel.nasa.gov/" target="_blank" rel="noopener">Explore Sea Level Data →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌳 Forest Monitoring</h3>
+   <p>Explore forest cover and changes using global observation systems.</p>
+   <a href="https://www.globalforestwatch.org/" target="_blank" rel="noopener">Global Forest Watch →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌬️ Air Quality</h3>
+   <p>Access air pollution information and monitoring resources.</p>
+   <a href="https://www.who.int/health-topics/air-pollution" target="_blank" rel="noopener">WHO Air Quality →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌍 Earth Observation</h3>
+   <p>Discover satellite-based observations of Earth's environment.</p>
+   <a href="https://earthobservatory.nasa.gov/" target="_blank" rel="noopener">NASA Earth Observatory →</a>
+  </article>
+  <article class="card card-content">
+   <h3>🌦️ Weather & Climate</h3>
+   <p>Explore weather observations, climate information and research.</p>
+   <a href="https://www.noaa.gov/" target="_blank" rel="noopener">NOAA →</a>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="eco-resources">
+ <div class="section-title">
+  <span class="tag">KNOWLEDGE FOR EVERYONE</span>
+  <h2>Environmental Resource Directory</h2>
+  <p>Discover organisations working on environmental knowledge and conservation.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>United Nations Environment Programme</h3>
+   <p>International environmental knowledge, reports and initiatives.</p>
+   <a href="https://www.unep.org/" target="_blank" rel="noopener">Visit UNEP →</a>
+  </article>
+  <article class="card card-content">
+   <h3>World Meteorological Organization</h3>
+   <p>Weather, climate and water-related scientific information.</p>
+   <a href="https://wmo.int/" target="_blank" rel="noopener">Visit WMO →</a>
+  </article>
+  <article class="card card-content">
+   <h3>International Union for Conservation of Nature</h3>
+   <p>Conservation science and biodiversity resources.</p>
+   <a href="https://www.iucn.org/" target="_blank" rel="noopener">Visit IUCN →</a>
+  </article>
+  <article class="card card-content">
+   <h3>World Resources Institute</h3>
+   <p>Research and data on climate, forests, water and cities.</p>
+   <a href="https://www.wri.org/" target="_blank" rel="noopener">Visit WRI →</a>
+  </article>
+ </div>
+</section>
+<section class="section" id="ai-assistant">
+ <div class="section-title">
+  <span class="tag">YOUR ENVIRONMENTAL GUIDE</span>
+  <h2>EcoFuture AI Assistant</h2>
+  <p>Ask questions and explore environmental knowledge.</p>
+ </div>
+
+ <div class="card card-content">
+  <h3>🌿 EcoFuture Assistant</h3>
+  <p>Try asking about forests, climate change, oceans, pollution or renewable energy.</p>
+
+  <input
+   id="ecoQuestion"
+   type="text"
+   placeholder="Ask an environmental question..."
+  >
+
+  <button class="navbtn" onclick="askEcoAssistant()">Ask Question</button>
+
+  <div id="ecoAnswer" aria-live="polite"
+   style="margin-top:20px;padding:15px;background:#071b17;border-radius:12px">
+   Your answer will appear here.
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:12px">
+   Educational prototype. This is not connected to a live AI service.
+  </p>
+ </div>
+</section>
+
+<section class="section" id="knowledge-hub">
+ <div class="section-title">
+  <span class="tag">EXPLORE & LEARN</span>
+  <h2>Environmental Knowledge Hub</h2>
+  <p>Understand important environmental terms and concepts.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌡️ Greenhouse Effect</h3>
+   <p>A natural process in which certain atmospheric gases trap heat and help keep Earth warm.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌱 Carbon Footprint</h3>
+   <p>The total greenhouse gas emissions associated with a person, activity, product or organisation.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐝 Biodiversity</h3>
+   <p>The variety of life, including different species, genes and ecosystems.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>♻️ Circular Economy</h3>
+   <p>An approach that aims to reduce waste by keeping products and materials in use for longer.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌳 Reforestation</h3>
+   <p>The process of restoring tree cover in areas where forests have been lost.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>☀️ Renewable Energy</h3>
+   <p>Energy from naturally replenished sources such as sunlight, wind and flowing water.</p>
+  </article>
+ </div>
+</section>
+
+<script>
+function askEcoAssistant(){
+ const question = document
+  .getElementById("ecoQuestion")
+  .value.trim().toLowerCase();
+
+ const answer = document.getElementById("ecoAnswer");
+
+ if(!question){
+  answer.textContent = "Please enter a question first.";
+  return;
+ }
+
+ const knowledge = [
+  {
+   words:["forest","tree","deforestation"],
+   response:"Forests support biodiversity, store carbon, protect soil and influence the water cycle. Forest conservation and restoration are important."
+  },
+  {
+   words:["climate","warming","temperature"],
+   response:"Climate change refers to long-term changes in Earth's climate. Human activities, especially greenhouse gas emissions, are a major driver of recent global warming."
+  },
+  {
+   words:["ocean","sea","marine"],
+   response:"Oceans regulate Earth's climate, support marine biodiversity and provide important resources. Pollution and warming threaten marine ecosystems."
+  },
+  {
+   words:["pollution","plastic","waste"],
+   response:"Pollution affects air, water and land. Reducing waste, reusing materials and improving waste management can help."
+  },
+  {
+   words:["solar","wind","renewable","energy"],
+   response:"Solar and wind energy are renewable energy sources. They can generate electricity without directly burning fossil fuels during operation."
+  },
+  {
+   words:["water","freshwater","conservation"],
+   response:"Freshwater is essential for life. Water conservation, rainwater harvesting and responsible water management help protect this resource."
+  },
+  {
+   words:["animal","wildlife","biodiversity"],
+   response:"Biodiversity includes the variety of living organisms and ecosystems. Habitat protection is essential for wildlife conservation."
+  }
+ ];
+
+ const match = knowledge.find(item =>
+  item.words.some(word => question.includes(word))
+ );
+
+ answer.textContent = match
+  ? match.response
+  : "I don't have a prepared answer for that topic yet. Try asking about forests, climate, oceans, pollution, energy, water or biodiversity.";
+}
+  </script>
+  <section class="section" id="country-explorer">
+ <div class="section-title">
+  <span class="tag">OUR PLANET</span>
+  <h2>Seven Continents Explorer</h2>
+  <p>Explore the world's seven continents and their environmental importance.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌏 Asia</h3>
+   <p>Largest continent by land area. Home to diverse forests, mountains, rivers and ecosystems.</p>
+   <p><b>Environmental focus:</b> Air pollution, biodiversity and water conservation.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌍 Africa</h3>
+   <p>Known for its deserts, tropical forests, grasslands and remarkable wildlife.</p>
+   <p><b>Environmental focus:</b> Desertification, wildlife protection and water security.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌎 North America</h3>
+   <p>Contains extensive forests, mountains, lakes and varied climate zones.</p>
+   <p><b>Environmental focus:</b> Forest conservation and climate resilience.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌎 South America</h3>
+   <p>Contains the Amazon rainforest and many important freshwater ecosystems.</p>
+   <p><b>Environmental focus:</b> Deforestation and biodiversity protection.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌏 Antarctica</h3>
+   <p>A polar continent covered largely by ice and important to Earth's climate system.</p>
+   <p><b>Environmental focus:</b> Ice loss and polar ecosystem protection.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌍 Europe</h3>
+   <p>Features varied landscapes, forests, mountains and freshwater habitats.</p>
+   <p><b>Environmental focus:</b> Clean energy and sustainable development.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌏 Australia</h3>
+   <p>The smallest continent, known for unique wildlife, dry landscapes and coral reefs.</p>
+   <p><b>Environmental focus:</b> Bushfire resilience and reef conservation.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="country-search">
+ <div class="section-title">
+  <span class="tag">COUNTRY DIRECTORY</span>
+  <h2>Country Information Explorer</h2>
+  <p>Start with these country profiles.</p>
+ </div>
+
+ <div class="card card-content">
+  <input id="countrySearch"
+   type="text"
+   placeholder="Search India, Brazil, Japan..."
+   oninput="searchEcoCountries()">
+
+  <div id="countryResults" style="margin-top:18px">
+   <p><b>India 🇮🇳</b> — Asia</p>
+   <p><b>Brazil 🇧🇷</b> — South America</p>
+   <p><b>Japan 🇯🇵</b> — Asia</p>
+   <p><b>Kenya 🇰🇪</b> — Africa</p>
+   <p><b>Australia 🇦🇺</b> — Australia</p>
+   <p><b>France 🇫🇷</b> — Europe</p>
+   <p><b>Canada 🇨🇦</b> — North America</p>
+  </div>
+ </div>
+</section>
+
+<script>
+const ecoCountries = [
+ ["India","🇮🇳","Asia"],
+ ["Brazil","🇧🇷","South America"],
+ ["Japan","🇯🇵","Asia"],
+ ["Kenya","🇰🇪","Africa"],
+ ["Australia","🇦🇺","Australia"],
+ ["France","🇫🇷","Europe"],
+ ["Canada","🇨🇦","North America"],
+ ["Egypt","🇪🇬","Africa"],
+ ["Germany","🇩🇪","Europe"],
+ ["China","🇨🇳","Asia"],
+ ["Argentina","🇦🇷","South America"],
+ ["Mexico","🇲🇽","North America"]
+];
+
+function searchEcoCountries(){
+ const q = document.getElementById("countrySearch")
+  .value.trim().toLowerCase();
+
+ const results = ecoCountries.filter(country =>
+  country[0].toLowerCase().includes(q) ||
+  country[2].toLowerCase().includes(q)
+ );
+
+ document.getElementById("countryResults").innerHTML =
+  results.length
+   ? results.map(c =>
+      "<p><b>"+c[1]+" "+c[0]+"</b> — "+c[2]+"</p>"
+     ).join("")
+   : "<p>No matching country found.</p>";
+}
+</script>
+<section class="section" id="biodiversity">
+ <div class="section-title">
+  <span class="tag">LIFE ON EARTH</span>
+  <h2>Global Biodiversity Centre</h2>
+  <p>Discover the incredible variety of life on our planet.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🐅 Wildlife Conservation</h3>
+   <p>Wildlife conservation protects wild animals, plants and their natural habitats.</p>
+   <p><b>Key action:</b> Protect habitats and reduce illegal wildlife trade.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌳 Forest Biodiversity</h3>
+   <p>Forests provide habitats, store carbon, protect soil and support countless species.</p>
+   <p><b>Key action:</b> Prevent deforestation and restore degraded forests.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐠 Marine Biodiversity</h3>
+   <p>Oceans contain coral reefs, fish, marine mammals and many other living organisms.</p>
+   <p><b>Key action:</b> Reduce ocean pollution and protect marine habitats.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐝 Pollinators</h3>
+   <p>Bees, butterflies, birds and other pollinators help many plants reproduce.</p>
+   <p><b>Key action:</b> Protect natural habitats and flowering plants.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐘 Endangered Species</h3>
+   <p>Species can become threatened by habitat loss, pollution, climate change and other pressures.</p>
+   <p><b>Key action:</b> Support science-based conservation programmes.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌾 Ecosystem Restoration</h3>
+   <p>Restoration helps damaged ecosystems recover their biodiversity and natural functions.</p>
+   <p><b>Key action:</b> Restore native vegetation and wetlands.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="wildlife-facts">
+ <div class="section-title">
+  <span class="tag">NATURE KNOWLEDGE</span>
+  <h2>Wildlife Discovery</h2>
+  <p>Explore examples of remarkable species.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=700"
+    alt="Tiger in its natural habitat"
+    style="width:100%;height:210px;object-fit:cover;border-radius:12px">
+   <div class="card-content">
+    <h3>🐅 Bengal Tiger</h3>
+    <p>An important predator in Asian forest ecosystems.</p>
+   </div>
+  </article>
+
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1551316679-9c6ae9dec224?w=700"
+    alt="Coral reef ecosystem"
+    style="width:100%;height:210px;object-fit:cover;border-radius:12px">
+   <div class="card-content">
+    <h3>🐠 Coral Reefs</h3>
+    <p>Highly diverse marine ecosystems that provide habitats for many species.</p>
+   </div>
+  </article>
+
+  <article class="card">
+   <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=700"
+    alt="Wild fox"
+    style="width:100%;height:210px;object-fit:cover;border-radius:12px">
+   <div class="card-content">
+    <h3>🦊 Red Fox</h3>
+    <p>An adaptable mammal found across several regions of the world.</p>
+   </div>
+  </article>
+
+ </div>
+</section>
+<section class="section" id="climate-research">
+ <div class="section-title">
+  <span class="tag">CLIMATE SCIENCE</span>
+  <h2>Climate Change Research Centre</h2>
+  <p>Understand climate change, its impacts and possible solutions.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌡️ Global Warming</h3>
+   <p>The long-term rise in Earth's average surface temperature, mainly driven by human greenhouse gas emissions.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🧊 Melting Ice</h3>
+   <p>Warming temperatures contribute to the loss of glaciers and ice sheets, affecting sea levels and polar ecosystems.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Rising Sea Levels</h3>
+   <p>Sea levels rise due to ocean warming and the addition of water from melting land ice.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🔥 Extreme Heat</h3>
+   <p>Climate change increases the likelihood and intensity of many extreme heat events.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌧️ Changing Rainfall</h3>
+   <p>Climate change affects rainfall patterns, increasing risks of droughts and heavy rainfall in different regions.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌿 Climate Solutions</h3>
+   <p>Clean energy, efficient transport, forest protection and responsible consumption can help reduce emissions.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="climate-actions">
+ <div class="section-title">
+  <span class="tag">TAKE ACTION</span>
+  <h2>Climate Action Planner</h2>
+  <p>Select the actions you want to support.</p>
+ </div>
+
+ <div class="card card-content">
+  <label><input type="checkbox" class="climateAction"> Save electricity</label>
+  <br><br>
+  <label><input type="checkbox" class="climateAction"> Reduce unnecessary waste</label>
+  <br><br>
+  <label><input type="checkbox" class="climateAction"> Use public transport when practical</label>
+  <br><br>
+  <label><input type="checkbox" class="climateAction"> Conserve water</label>
+  <br><br>
+  <label><input type="checkbox" class="climateAction"> Support native trees and plants</label>
+  <br><br>
+
+  <button class="navbtn" onclick="showClimateActions()">
+   View My Action Plan
+  </button>
+
+  <div id="climateResult"
+   style="margin-top:18px;padding:15px;background:#071b17;border-radius:12px">
+   Your selected actions will appear here.
+  </div>
+ </div>
+</section>
+
+<section class="section" id="climate-resources">
+ <div class="section-title">
+  <span class="tag">RESEARCH & EVIDENCE</span>
+  <h2>Climate Science Resources</h2>
+  <p>Explore trusted scientific organisations.</p>
+ </div>
+
+ <div class="card card-content">
+  <p><a href="https://www.ipcc.ch/" target="_blank" rel="noopener">🌍 IPCC — Climate Science Assessments</a></p>
+  <p><a href="https://climate.nasa.gov/" target="_blank" rel="noopener">🚀 NASA — Climate Change</a></p>
+  <p><a href="https://unfccc.int/" target="_blank" rel="noopener">🌱 UN Climate Change</a></p>
+  <p><a href="https://www.wmo.int/" target="_blank" rel="noopener">🌦️ World Meteorological Organization</a></p>
+ </div>
+</section>
+
+<script>
+function showClimateActions(){
+ const selected = document.querySelectorAll(
+  ".climateAction:checked"
+ );
+
+ const result = document.getElementById("climateResult");
+
+ if(selected.length === 0){
+  result.textContent = "Please select at least one climate action.";
+  return;
+ }
+
+ let output = "<h3>My Climate Action Plan</h3><ul>";
+
+ selected.forEach(action => {
+  output += "<li>" + action.parentElement.textContent.trim() + "</li>";
+ });
+
+ output += "</ul>";
+ result.innerHTML = output;
+}
+</script>
+<section class="section" id="pollution-centre">
+ <div class="section-title">
+  <span class="tag">PROTECT OUR PLANET</span>
+  <h2>Global Pollution Centre</h2>
+  <p>Understand different types of pollution and how they affect life on Earth.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌫️ Air Pollution</h3>
+   <p>Air pollution occurs when harmful gases and particles enter the atmosphere.</p>
+   <p><b>Solutions:</b> Cleaner energy, public transport and industrial emission controls.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>💧 Water Pollution</h3>
+   <p>Water pollution happens when harmful substances contaminate rivers, lakes and oceans.</p>
+   <p><b>Solutions:</b> Wastewater treatment and preventing waste from entering waterways.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🗑️ Land Pollution</h3>
+   <p>Improper waste disposal and harmful chemicals can damage land and ecosystems.</p>
+   <p><b>Solutions:</b> Recycling, responsible disposal and cleaner production.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🔊 Noise Pollution</h3>
+   <p>Excessive unwanted sound can affect human well-being and wildlife.</p>
+   <p><b>Solutions:</b> Better city planning and noise control.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>💡 Light Pollution</h3>
+   <p>Excessive artificial light can disturb wildlife and reduce visibility of the night sky.</p>
+   <p><b>Solutions:</b> Shielded lights and using lighting only when needed.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🧪 Plastic Pollution</h3>
+   <p>Plastic waste can persist in the environment and harm animals and habitats.</p>
+   <p><b>Solutions:</b> Reuse, responsible recycling and reducing unnecessary plastic.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="pollution-checker">
+ <div class="section-title">
+  <span class="tag">LEARN & CHECK</span>
+  <h2>Environmental Observation Log</h2>
+  <p>Record an environmental issue you have observed.</p>
+ </div>
+
+ <div class="card card-content">
+  <label for="pollutionType">Select issue</label>
+  <select id="pollutionType">
+   <option value="Air pollution">Air pollution</option>
+   <option value="Water pollution">Water pollution</option>
+   <option value="Plastic waste">Plastic waste</option>
+   <option value="Noise pollution">Noise pollution</option>
+   <option value="Other environmental issue">Other environmental issue</option>
+  </select>
+
+  <br><br>
+
+  <label for="pollutionNote">Observation</label>
+  <textarea id="pollutionNote"
+   rows="4"
+   placeholder="Describe what you observed..."></textarea>
+
+  <br><br>
+
+  <button class="navbtn" onclick="savePollutionObservation()">
+   Add Observation
+  </button>
+
+  <div id="pollutionLog"
+   style="margin-top:20px"></div>
+
+  <p style="font-size:12px;color:var(--muted)">
+   Observations remain on this page only and are not uploaded to a server.
+  </p>
+ </div>
+</section>
+
+<script>
+let ecoPollutionEntries = [];
+
+function savePollutionObservation(){
+ const type = document.getElementById("pollutionType").value;
+ const note = document.getElementById("pollutionNote").value.trim();
+ const log = document.getElementById("pollutionLog");
+
+ if(!note){
+  alert("Please enter your observation.");
+  return;
+ }
+
+ ecoPollutionEntries.push({type,note});
+
+ log.innerHTML = "<h3>My Observations</h3>";
+
+ ecoPollutionEntries.forEach((entry,index)=>{
+  const card = document.createElement("div");
+  card.style.padding = "14px";
+  card.style.margin = "10px 0";
+  card.style.borderRadius = "12px";
+  card.style.background = "#102b25";
+
+  const heading = document.createElement("b");
+  heading.textContent = (index+1)+". "+entry.type;
+
+  const description = document.createElement("p");
+  description.textContent = entry.note;
+
+  card.appendChild(heading);
+  card.appendChild(description);
+  log.appendChild(card);
+ });
+
+ document.getElementById("pollutionNote").value = "";
+}
+</script>
+<section class="section" id="renewable-energy">
+ <div class="section-title">
+  <span class="tag">CLEAN ENERGY FUTURE</span>
+  <h2>Renewable Energy Centre</h2>
+  <p>Explore technologies that can help create a cleaner energy future.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>☀️ Solar Energy</h3>
+   <p>Solar panels convert sunlight into electricity. Solar power can be used in homes, buildings and power stations.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌬️ Wind Energy</h3>
+   <p>Wind turbines convert the movement of air into electricity without directly burning fossil fuels during operation.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>💧 Hydropower</h3>
+   <p>Hydropower uses flowing or falling water to generate electricity.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌋 Geothermal Energy</h3>
+   <p>Geothermal systems use heat from inside the Earth for heating and electricity generation.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌿 Bioenergy</h3>
+   <p>Bioenergy comes from organic materials. Its sustainability depends on how those materials are produced and used.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Ocean Energy</h3>
+   <p>Tides and waves can be used by specialised technologies to generate electricity.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="energy-calculator">
+ <div class="section-title">
+  <span class="tag">INTERACTIVE TOOL</span>
+  <h2>Solar Energy Estimator</h2>
+  <p>Explore an illustrative estimate of solar electricity generation.</p>
+ </div>
+
+ <div class="card card-content">
+  <label for="solarCapacity">Solar system capacity (kW)</label>
+  <input type="number" id="solarCapacity"
+   min="0.1" max="1000" step="0.1" value="1">
+
+  <label for="sunHours">Equivalent full-sun hours per day</label>
+  <input type="number" id="sunHours"
+   min="0" max="12" step="0.5" value="5">
+
+  <label for="solarEfficiency">Assumed system performance (%)</label>
+  <input type="number" id="solarEfficiency"
+   min="1" max="100" value="80">
+
+  <button class="navbtn" onclick="calculateSolarEnergy()">
+   Calculate Estimate
+  </button>
+
+  <div id="solarResult"
+   style="margin-top:18px;padding:15px;background:#071b17;border-radius:12px">
+   Your estimated energy output will appear here.
+  </div>
+
+  <p style="font-size:12px;color:var(--muted)">
+   Educational estimate only. Actual generation depends on location, weather,
+   shading, equipment and other conditions.
+  </p>
+ </div>
+</section>
+
+<section class="section" id="green-technology">
+ <div class="section-title">
+  <span class="tag">FUTURE INNOVATION</span>
+  <h2>Green Technology Innovations</h2>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🔋 Battery Storage</h3>
+   <p>Stores electricity for use when renewable generation is low.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🏙️ Smart Cities</h3>
+   <p>Use connected systems to improve transport, buildings and resource efficiency.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🚗 Electric Mobility</h3>
+   <p>Electric vehicles can reduce direct road transport emissions.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🏠 Green Buildings</h3>
+   <p>Efficient designs reduce energy and water demand.</p>
+  </article>
+ </div>
+</section>
+
+<script>
+function calculateSolarEnergy(){
+ const capacity = Number(document.getElementById("solarCapacity").value);
+ const hours = Number(document.getElementById("sunHours").value);
+ const efficiency = Number(document.getElementById("solarEfficiency").value);
+
+ const result = document.getElementById("solarResult");
+
+ if(!Number.isFinite(capacity) || capacity <= 0 ||
+    !Number.isFinite(hours) || hours < 0 || hours > 12 ||
+    !Number.isFinite(efficiency) || efficiency <= 0 || efficiency > 100){
+  result.textContent = "Please enter valid values.";
+  return;
+ }
+
+ const daily = capacity * hours * efficiency / 100;
+ const monthly = daily * 30;
+ const yearly = daily * 365;
+
+ result.innerHTML =
+  "<h3>Estimated Solar Generation</h3>" +
+  "<p>Daily: <b>"+daily.toFixed(2)+" kWh</b></p>" +
+  "<p>Monthly: <b>"+monthly.toFixed(2)+" kWh</b></p>" +
+  "<p>Yearly: <b>"+yearly.toFixed(2)+" kWh</b></p>";
+}
+</script>
+<section class="section" id="sustainable-agriculture">
+ <div class="section-title">
+  <span class="tag">SUSTAINABLE FOOD SYSTEMS</span>
+  <h2>Sustainable Agriculture Centre</h2>
+  <p>Explore farming methods that protect nature and support food security.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌾 Sustainable Farming</h3>
+   <p>Farming practices that protect natural resources while supporting long-term food production.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌱 Organic Agriculture</h3>
+   <p>A farming approach that uses ecological processes and restricted inputs under organic standards.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🪱 Soil Health</h3>
+   <p>Healthy soil supports plant growth, stores nutrients and provides habitats for soil organisms.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>💧 Water Conservation</h3>
+   <p>Drip irrigation, rainwater harvesting and efficient water management can reduce water waste.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌳 Agroforestry</h3>
+   <p>Combining trees with crops or livestock can support biodiversity and improve land management.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐝 Natural Pollination</h3>
+   <p>Protecting pollinators helps many crops and wild plants reproduce.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="soil-guide">
+ <div class="section-title">
+  <span class="tag">UNDERSTAND THE EARTH</span>
+  <h2>Soil & Water Knowledge</h2>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🟤 Sandy Soil</h3>
+   <p>Has relatively large particles and usually drains water quickly.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🟫 Clay Soil</h3>
+   <p>Contains very fine particles and can hold substantial water.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌿 Loamy Soil</h3>
+   <p>A mixture of sand, silt and clay that can provide favourable growing conditions.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌧️ Rainwater Harvesting</h3>
+   <p>Collecting and storing rainwater for suitable later uses.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="farm-planner">
+ <div class="section-title">
+  <span class="tag">INTERACTIVE TOOL</span>
+  <h2>Eco Farm Planner</h2>
+  <p>Create a simple sustainable farming checklist.</p>
+ </div>
+
+ <div class="card card-content">
+  <label><input type="checkbox" class="farmTask"> Check soil health</label>
+  <br><br>
+  <label><input type="checkbox" class="farmTask"> Plan efficient irrigation</label>
+  <br><br>
+  <label><input type="checkbox" class="farmTask"> Protect pollinator habitats</label>
+  <br><br>
+  <label><input type="checkbox" class="farmTask"> Reduce unnecessary chemical use</label>
+  <br><br>
+  <label><input type="checkbox" class="farmTask"> Use compost where suitable</label>
+  <br><br>
+  <label><input type="checkbox" class="farmTask"> Prevent soil erosion</label>
+  <br><br>
+
+  <button class="navbtn" onclick="createFarmPlan()">
+   Create My Farm Plan
+  </button>
+
+  <div id="farmPlanResult"
+   style="margin-top:18px;padding:15px;background:#071b17;border-radius:12px">
+   Your farming checklist will appear here.
+  </div>
+ </div>
+</section>
+
+<script>
+function createFarmPlan(){
+ const tasks = document.querySelectorAll(".farmTask:checked");
+ const result = document.getElementById("farmPlanResult");
+
+ if(tasks.length === 0){
+  result.textContent = "Select at least one farming activity.";
+  return;
+ }
+
+ result.innerHTML = "<h3>My Sustainable Farm Plan</h3>";
+
+ const list = document.createElement("ul");
+
+ tasks.forEach(task=>{
+  const item = document.createElement("li");
+  item.textContent = task.parentElement.textContent.trim();
+  list.appendChild(item);
+ });
+
+ result.appendChild(list);
+}
+    </script>
+    <section class="section" id="marine-conservation">
+ <div class="section-title">
+  <span class="tag">BLUE PLANET</span>
+  <h2>Oceans & Marine Conservation Centre</h2>
+  <p>Discover the oceans, rivers and freshwater ecosystems that sustain life.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌊 Pacific Ocean</h3>
+   <p>The largest and deepest ocean, supporting diverse marine ecosystems.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Atlantic Ocean</h3>
+   <p>An important ocean for marine biodiversity, climate and global connections.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Indian Ocean</h3>
+   <p>Connects important coastal ecosystems and supports millions of people.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Southern Ocean</h3>
+   <p>Surrounds Antarctica and plays an important role in global ocean circulation.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Arctic Ocean</h3>
+   <p>A polar ocean where warming is rapidly changing sea ice and ecosystems.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐬 Marine Wildlife</h3>
+   <p>Whales, dolphins, turtles, fish and countless other organisms depend on healthy oceans.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="freshwater">
+ <div class="section-title">
+  <span class="tag">FRESHWATER ECOSYSTEMS</span>
+  <h2>Rivers, Lakes & Wetlands</h2>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🏞️ Rivers</h3>
+   <p>Rivers transport freshwater, nutrients and sediments through landscapes.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>💧 Lakes</h3>
+   <p>Lakes provide habitats and freshwater resources for people and wildlife.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌿 Wetlands</h3>
+   <p>Wetlands support biodiversity, store water and can reduce flood impacts.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🪸 Coral Reefs</h3>
+   <p>Coral reefs provide habitat for marine life and help protect some coastlines.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="ocean-action">
+ <div class="section-title">
+  <span class="tag">PROTECT WATER</span>
+  <h2>Ocean Protection Checklist</h2>
+  <p>Choose actions that can help protect aquatic ecosystems.</p>
+ </div>
+
+ <div class="card card-content">
+  <label><input type="checkbox" class="oceanTask"> Avoid unnecessary single-use plastic</label>
+  <br><br>
+  <label><input type="checkbox" class="oceanTask"> Dispose of waste responsibly</label>
+  <br><br>
+  <label><input type="checkbox" class="oceanTask"> Save water at home</label>
+  <br><br>
+  <label><input type="checkbox" class="oceanTask"> Support river and beach clean-ups</label>
+  <br><br>
+  <label><input type="checkbox" class="oceanTask"> Learn about marine biodiversity</label>
+  <br><br>
+
+  <button class="navbtn" onclick="createOceanPlan()">
+   Create My Ocean Action Plan
+  </button>
+
+  <div id="oceanPlanResult"
+   style="margin-top:18px;padding:15px;background:#071b17;border-radius:12px">
+   Your selected actions will appear here.
+  </div>
+ </div>
+</section>
+
+<section class="section" id="ocean-resources">
+ <div class="section-title">
+  <span class="tag">GLOBAL RESEARCH</span>
+  <h2>Ocean Research Resources</h2>
+ </div>
+
+ <div class="card card-content">
+  <p><a href="https://oceanservice.noaa.gov/" target="_blank" rel="noopener">🌊 NOAA Ocean Service</a></p>
+  <p><a href="https://oceanexplorer.noaa.gov/" target="_blank" rel="noopener">🔬 NOAA Ocean Exploration</a></p>
+  <p><a href="https://www.iucn.org/" target="_blank" rel="noopener">🌿 IUCN Conservation</a></p>
+  <p><a href="https://www.unep.org/" target="_blank" rel="noopener">🌍 United Nations Environment Programme</a></p>
+ </div>
+</section>
+
+<script>
+function createOceanPlan(){
+ const tasks = document.querySelectorAll(".oceanTask:checked");
+ const result = document.getElementById("oceanPlanResult");
+
+ if(tasks.length === 0){
+  result.textContent = "Please select at least one action.";
+  return;
+ }
+
+ result.innerHTML = "<h3>My Ocean Action Plan</h3>";
+
+ const list = document.createElement("ul");
+
+ tasks.forEach(task=>{
+  const item = document.createElement("li");
+  item.textContent = task.parentElement.textContent.trim();
+  list.appendChild(item);
+ });
+
+ result.appendChild(list);
+}
+</script>
+<section class="section" id="space-earth">
+ <div class="section-title">
+  <span class="tag">EARTH FROM SPACE</span>
+  <h2>Space & Earth Observation Centre</h2>
+  <p>Explore how satellites and space science help us understand and protect our planet.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🛰️ Earth Observation Satellites</h3>
+   <p>Satellites collect information about Earth's land, oceans, atmosphere and changing ecosystems.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌳 Forest Monitoring</h3>
+   <p>Satellite imagery helps researchers observe forest cover changes, fires and land-use patterns.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌪️ Weather Satellites</h3>
+   <p>Weather satellites observe clouds, storms and atmospheric conditions to support forecasting.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🧊 Polar Observation</h3>
+   <p>Space-based observations help scientists study ice sheets, glaciers and sea ice.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Ocean Observation</h3>
+   <p>Satellites help measure sea-surface temperature, ocean colour and sea-level changes.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>☀️ Solar Activity</h3>
+   <p>Space missions monitor the Sun and help scientists study solar activity and space weather.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="earth-imagery">
+ <div class="section-title">
+  <span class="tag">EXPLORE OUR PLANET</span>
+  <h2>Earth Observation Resources</h2>
+  <p>Explore satellite imagery and scientific information from trusted organisations.</p>
+ </div>
+
+ <div class="card card-content">
+  <p><a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">🌍 NASA Worldview – Explore Earth imagery</a></p>
+
+  <p><a href="https://earthobservatory.nasa.gov/" target="_blank" rel="noopener">🛰️ NASA Earth Observatory</a></p>
+
+  <p><a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener">🔬 NASA Earthdata</a></p>
+
+  <p><a href="https://www.isro.gov.in/" target="_blank" rel="noopener">🚀 ISRO – Indian Space Research Organisation</a></p>
+
+  <p><a href="https://www.noaa.gov/satellites" target="_blank" rel="noopener">🌦️ NOAA Satellite Information</a></p>
+ </div>
+</section>
+
+<section class="section" id="space-learning">
+ <div class="section-title">
+  <span class="tag">SPACE KNOWLEDGE</span>
+  <h2>Space Science & Our Planet</h2>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌌 Earth's Atmosphere</h3>
+   <p>Earth's atmosphere protects life and helps regulate the planet's temperature.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌞 Solar Radiation</h3>
+   <p>Energy from the Sun drives Earth's climate system and supports photosynthesis.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌠 Space Weather</h3>
+   <p>Changes in solar activity can affect satellites, radio communication and other technologies.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌍 Planetary Protection</h3>
+   <p>Studying Earth from space helps researchers understand environmental changes on a global scale.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="space-quiz">
+ <div class="section-title">
+  <span class="tag">TEST YOUR KNOWLEDGE</span>
+  <h2>Space & Earth Quiz</h2>
+ </div>
+
+ <div class="card card-content">
+  <p><b>Which technology helps scientists observe Earth's forests from space?</b></p>
+
+  <label><input type="radio" name="spaceQuiz" value="a"> Underwater submarines</label>
+  <br><br>
+
+  <label><input type="radio" name="spaceQuiz" value="b"> Earth observation satellites</label>
+  <br><br>
+
+  <label><input type="radio" name="spaceQuiz" value="c"> Road vehicles</label>
+  <br><br>
+
+  <button class="navbtn" onclick="checkSpaceQuiz()">Check Answer</button>
+
+  <p id="spaceQuizResult" style="margin-top:15px"></p>
+ </div>
+</section>
+
+<script>
+function checkSpaceQuiz(){
+ const selected = document.querySelector(
+  'input[name="spaceQuiz"]:checked'
+ );
+
+ const result = document.getElementById("spaceQuizResult");
+
+ if(!selected){
+  result.textContent = "Please select an answer.";
+  return;
+ }
+
+ result.textContent = selected.value === "b"
+  ? "Correct! Earth observation satellites help monitor forests and other environmental changes."
+  : "Not quite. Try again! Think about technology that orbits Earth.";
+}
+</script>
+<section class="section" id="disaster-resilience">
+ <div class="section-title">
+  <span class="tag">GLOBAL RESILIENCE</span>
+  <h2>Environmental Challenges Centre</h2>
+  <p>Understand natural hazards, environmental risks and ways communities can prepare.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌊 Floods</h3>
+   <p>Flooding occurs when water covers normally dry land. Heavy rainfall, overflowing rivers and coastal events can cause floods.</p>
+   <p><b>Resilience:</b> Early warnings, floodplain planning and healthy wetlands.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>☀️ Droughts</h3>
+   <p>Droughts are prolonged periods of unusually low water availability.</p>
+   <p><b>Resilience:</b> Water conservation, efficient irrigation and drought planning.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🔥 Wildfires</h3>
+   <p>Wildfires can damage ecosystems, communities and air quality.</p>
+   <p><b>Resilience:</b> Community preparedness, landscape management and early warning.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>⛰️ Landslides</h3>
+   <p>Landslides involve the movement of rock, soil or debris down a slope.</p>
+   <p><b>Resilience:</b> Risk mapping, slope monitoring and careful land-use planning.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌡️ Heatwaves</h3>
+   <p>Heatwaves are periods of unusually high temperatures that can affect health, agriculture and infrastructure.</p>
+   <p><b>Resilience:</b> Heat action plans, shade, hydration and public alerts.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌪️ Tropical Cyclones</h3>
+   <p>Powerful rotating storm systems that can bring strong winds, heavy rainfall and coastal flooding.</p>
+   <p><b>Resilience:</b> Forecasting, evacuation planning and resilient infrastructure.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="disaster-preparedness">
+ <div class="section-title">
+  <span class="tag">COMMUNITY PREPAREDNESS</span>
+  <h2>Environmental Preparedness Checklist</h2>
+  <p>Learn about responsible community preparedness.</p>
+ </div>
+
+ <div class="card card-content">
+  <label><input type="checkbox" class="preparedTask"> Know local emergency alert sources</label>
+  <br><br>
+  <label><input type="checkbox" class="preparedTask"> Know the family's emergency contact plan</label>
+  <br><br>
+  <label><input type="checkbox" class="preparedTask"> Know safe local evacuation guidance</label>
+  <br><br>
+  <label><input type="checkbox" class="preparedTask"> Keep essential emergency information accessible</label>
+  <br><br>
+  <label><input type="checkbox" class="preparedTask"> Follow official weather and disaster warnings</label>
+  <br><br>
+
+  <button class="navbtn" onclick="createPreparednessPlan()">
+   View Preparedness Checklist
+  </button>
+
+  <div id="preparednessResult"
+   style="margin-top:18px;padding:15px;background:#071b17;border-radius:12px">
+   Your selected checklist will appear here.
+  </div>
+ </div>
+</section>
+
+<section class="section" id="disaster-resources">
+ <div class="section-title">
+  <span class="tag">OFFICIAL INFORMATION</span>
+  <h2>Disaster & Climate Resources</h2>
+ </div>
+
+ <div class="card card-content">
+  <p><a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">🇮🇳 NDMA Sachet – Official Alerts</a></p>
+  <p><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">🌦️ India Meteorological Department</a></p>
+  <p><a href="https://www.undrr.org/" target="_blank" rel="noopener">🌍 UN Office for Disaster Risk Reduction</a></p>
+  <p><a href="https://www.who.int/health-topics/climate-change" target="_blank" rel="noopener">🏥 WHO – Climate & Health</a></p>
+ </div>
+</section>
+
+<script>
+function createPreparednessPlan(){
+ const tasks = document.querySelectorAll(".preparedTask:checked");
+ const result = document.getElementById("preparednessResult");
+
+ if(tasks.length === 0){
+  result.textContent = "Select at least one preparedness item.";
+  return;
+ }
+
+ result.innerHTML = "<h3>My Preparedness Checklist</h3>";
+
+ const list = document.createElement("ul");
+
+ tasks.forEach(task=>{
+  const item = document.createElement("li");
+  item.textContent = task.parentElement.textContent.trim();
+  list.appendChild(item);
+ });
+
+ result.appendChild(list);
+}
+   </script>
+   <section class="section" id="eco-academy">
+ <div class="section-title">
+  <span class="tag">LEARN FOR THE PLANET</span>
+  <h2>Global Environmental Academy</h2>
+  <p>Learn about our planet through educational courses and knowledge resources.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌍 Environmental Science</h3>
+   <p>Explore ecosystems, natural resources, biodiversity and the relationship between humans and nature.</p>
+   <a href="https://www.unep.org/" target="_blank" rel="noopener">Explore UNEP →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌡️ Climate Education</h3>
+   <p>Understand climate systems, greenhouse gases, global warming and climate solutions.</p>
+   <a href="https://climate.nasa.gov/" target="_blank" rel="noopener">Explore NASA Climate →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐾 Wildlife Education</h3>
+   <p>Discover wildlife habitats, endangered species and conservation science.</p>
+   <a href="https://www.iucn.org/" target="_blank" rel="noopener">Explore IUCN →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Ocean Education</h3>
+   <p>Learn about marine ecosystems, ocean currents and water conservation.</p>
+   <a href="https://oceanservice.noaa.gov/" target="_blank" rel="noopener">Explore NOAA →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>⚡ Clean Energy Education</h3>
+   <p>Understand renewable energy, energy efficiency and sustainable technologies.</p>
+   <a href="https://www.iea.org/" target="_blank" rel="noopener">Explore IEA →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌱 Sustainable Development</h3>
+   <p>Explore global goals for people, prosperity and protection of the planet.</p>
+   <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">Explore UN SDGs →</a>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="eco-quiz">
+ <div class="section-title">
+  <span class="tag">TEST YOUR KNOWLEDGE</span>
+  <h2>EcoFuture Knowledge Challenge</h2>
+  <p>Answer these environmental questions.</p>
+ </div>
+
+ <div class="card card-content">
+  <div id="ecoQuizQuestion"></div>
+  <div id="ecoQuizOptions"></div>
+
+  <button class="navbtn" id="ecoQuizNext" onclick="nextEcoQuestion()">
+   Next Question
+  </button>
+
+  <div id="ecoQuizFeedback" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<script>
+const ecoQuizData = [
+ {
+  q:"Which gas is a major contributor to human-caused global warming?",
+  options:["Oxygen","Carbon dioxide","Helium"],
+  answer:1
+ },
+ {
+  q:"Which ecosystem is known for its rich marine biodiversity?",
+  options:["Coral reef","Desert","Glacier"],
+  answer:0
+ },
+ {
+  q:"Which energy source is renewable?",
+  options:["Coal","Petroleum","Solar energy"],
+  answer:2
+ },
+ {
+  q:"What does biodiversity mean?",
+  options:["Variety of life","Only one animal species","Weather conditions"],
+  answer:0
+ },
+ {
+  q:"Which organisation publishes global climate assessment reports?",
+  options:["IPCC","FIFA","UNESCO World Heritage only"],
+  answer:0
+ }
+];
+
+let ecoQuizIndex = 0;
+let ecoQuizScore = 0;
+let ecoQuizAnswered = false;
+
+function renderEcoQuestion(){
+ const q = ecoQuizData[ecoQuizIndex];
+
+ document.getElementById("ecoQuizQuestion").innerHTML =
+  "<h3>Question "+(ecoQuizIndex+1)+" of "+ecoQuizData.length+"</h3><p>"+q.q+"</p>";
+
+ const options = document.getElementById("ecoQuizOptions");
+ options.innerHTML = "";
+ ecoQuizAnswered = false;
+
+ q.options.forEach((option,index)=>{
+  const button = document.createElement("button");
+  button.textContent = option;
+  button.className = "navbtn";
+  button.style.margin = "6px";
+  button.onclick = ()=>checkEcoAnswer(index);
+  options.appendChild(button);
+ });
+
+ document.getElementById("ecoQuizFeedback").textContent = "";
+ document.getElementById("ecoQuizNext").textContent =
+  ecoQuizIndex === ecoQuizData.length-1 ? "Finish Quiz" : "Next Question";
+}
+
+function checkEcoAnswer(selected){
+ if(ecoQuizAnswered) return;
+ ecoQuizAnswered = true;
+
+ const correct = ecoQuizData[ecoQuizIndex].answer;
+
+ if(selected === correct){
+  ecoQuizScore++;
+  document.getElementById("ecoQuizFeedback").textContent =
+   "Correct! Great work.";
+ }else{
+  document.getElementById("ecoQuizFeedback").textContent =
+   "Not quite. Correct answer: "+ecoQuizData[ecoQuizIndex].options[correct];
+ }
+}
+
+function nextEcoQuestion(){
+ if(!ecoQuizAnswered){
+  document.getElementById("ecoQuizFeedback").textContent =
+   "Please answer the question first.";
+  return;
+ }
+
+ if(ecoQuizIndex < ecoQuizData.length-1){
+  ecoQuizIndex++;
+  renderEcoQuestion();
+ }else{
+  document.getElementById("ecoQuizQuestion").innerHTML =
+   "<h3>Quiz Completed!</h3><p>Your score: "+ecoQuizScore+
+   " / "+ecoQuizData.length+"</p>";
+  document.getElementById("ecoQuizOptions").innerHTML = "";
+  document.getElementById("ecoQuizNext").textContent = "Play Again";
+  document.getElementById("ecoQuizNext").onclick = restartEcoQuiz;
+ }
+}
+
+function restartEcoQuiz(){
+ ecoQuizIndex = 0;
+ ecoQuizScore = 0;
+ renderEcoQuestion();
+ document.getElementById("ecoQuizNext").onclick = nextEcoQuestion;
+}
+
+renderEcoQuestion();
+</script>
+<section class="section" id="environment-news">
+ <div class="section-title">
+  <span class="tag">GLOBAL UPDATES</span>
+  <h2>Environmental News & Research Centre</h2>
+  <p>Explore environmental discoveries, research and global developments.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌡️ Climate Research</h3>
+   <p>Explore scientific research on global temperatures, greenhouse gases and climate impacts.</p>
+   <a href="https://www.ipcc.ch/reports/" target="_blank" rel="noopener">Read Climate Reports →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌳 Forest Research</h3>
+   <p>Discover research about forest conservation, deforestation and ecosystem restoration.</p>
+   <a href="https://www.globalforestwatch.org/" target="_blank" rel="noopener">Explore Forest Data →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐾 Wildlife Discoveries</h3>
+   <p>Learn about biodiversity research, threatened species and wildlife protection.</p>
+   <a href="https://www.iucnredlist.org/" target="_blank" rel="noopener">Explore Red List →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Ocean Research</h3>
+   <p>Explore ocean science, marine ecosystems and changing ocean conditions.</p>
+   <a href="https://oceanexplorer.noaa.gov/" target="_blank" rel="noopener">Explore Ocean Research →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>⚡ Energy Innovation</h3>
+   <p>Discover developments in renewable energy, energy storage and clean technologies.</p>
+   <a href="https://www.iea.org/reports" target="_blank" rel="noopener">Explore Energy Reports →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🛰️ Earth Discoveries</h3>
+   <p>Explore satellite observations and scientific discoveries about our planet.</p>
+   <a href="https://earthobservatory.nasa.gov/" target="_blank" rel="noopener">Explore NASA Research →</a>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="research-library">
+ <div class="section-title">
+  <span class="tag">KNOWLEDGE LIBRARY</span>
+  <h2>Research & Publication Directory</h2>
+  <p>Useful scientific sources for environmental learning.</p>
+ </div>
+
+ <div class="card card-content">
+  <p>📘 <a href="https://www.unep.org/resources" target="_blank" rel="noopener">UNEP Publications</a></p>
+  <p>📗 <a href="https://www.wmo.int/publications" target="_blank" rel="noopener">WMO Publications</a></p>
+  <p>📙 <a href="https://www.nature.com/subjects/environmental-sciences" target="_blank" rel="noopener">Nature – Environmental Sciences</a></p>
+  <p>📕 <a href="https://www.sciencedirect.com/topics/earth-and-planetary-sciences/environmental-science" target="_blank" rel="noopener">Environmental Science Research</a></p>
+ </div>
+</section>
+
+<section class="section" id="news-topics">
+ <div class="section-title">
+  <span class="tag">RESEARCH TOPICS</span>
+  <h2>Explore Environmental Topics</h2>
+ </div>
+
+ <div class="grid">
+  <article class="card card-content">
+   <h3>🌍 Climate Adaptation</h3>
+   <p>How communities and ecosystems prepare for climate impacts.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>♻️ Circular Economy</h3>
+   <p>How products and materials can remain useful for longer.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌱 Ecosystem Restoration</h3>
+   <p>How damaged natural environments can recover.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🔬 Environmental Technology</h3>
+   <p>New tools for monitoring and protecting the environment.</p>
+  </article>
+ </div>
+</section>
+<section class="section" id="global-community">
+ <div class="section-title">
+  <span class="tag">ONE PLANET • ONE COMMUNITY</span>
+  <h2>EcoFuture Global Community</h2>
+  <p>Ideas, awareness and actions for a greener world.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌱 Green Ideas</h3>
+   <p>Share creative ideas for protecting nature and reducing environmental problems.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌍 Community Projects</h3>
+   <p>Discover educational projects involving environmental awareness and conservation.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>♻️ Sustainable Living</h3>
+   <p>Learn practical ways to use resources responsibly and reduce waste.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>📸 Nature Discoveries</h3>
+   <p>Explore observations and stories about forests, wildlife and ecosystems.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="community-contribute">
+ <div class="section-title">
+  <span class="tag">YOUR VOICE MATTERS</span>
+  <h2>Submit an Environmental Idea</h2>
+  <p>Write an idea that could help our planet.</p>
+ </div>
+
+ <div class="card card-content">
+
+  <label for="communityName">Display name</label>
+  <input id="communityName" type="text"
+   maxlength="40" placeholder="Enter a display name">
+
+  <br><br>
+
+  <label for="communityCategory">Idea category</label>
+  <select id="communityCategory">
+   <option>Forest Conservation</option>
+   <option>Wildlife Protection</option>
+   <option>Clean Energy</option>
+   <option>Water Conservation</option>
+   <option>Waste Reduction</option>
+   <option>Climate Action</option>
+   <option>Other</option>
+  </select>
+
+  <br><br>
+
+  <label for="communityIdea">Your idea</label>
+  <textarea id="communityIdea" rows="5"
+   maxlength="500"
+   placeholder="Share your environmental idea..."></textarea>
+
+  <br><br>
+
+  <button class="navbtn" onclick="submitEcoIdea()">
+   Submit My Idea
+  </button>
+
+  <div id="communityMessage"
+   style="margin-top:15px"></div>
+
+ </div>
+</section>
+
+<section class="section" id="community-ideas">
+ <div class="section-title">
+  <span class="tag">IDEA WALL</span>
+  <h2>Community Idea Wall</h2>
+  <p>Ideas submitted on this device appear below.</p>
+ </div>
+
+ <div id="communityIdeaWall" class="grid">
+  <div class="card card-content">
+   <h3>🌳 Protect Native Trees</h3>
+   <p>Encourage the protection and restoration of native trees.</p>
+  </div>
+
+  <div class="card card-content">
+   <h3>💧 Save Water</h3>
+   <p>Promote responsible water use in homes and communities.</p>
+  </div>
+ </div>
+
+ <p style="font-size:12px;color:var(--muted)">
+  This is a local demonstration. Ideas are not uploaded or shared
+  with other visitors.
+ </p>
+</section>
+
+<script>
+function submitEcoIdea(){
+ const name = document.getElementById("communityName").value.trim();
+ const category = document.getElementById("communityCategory").value;
+ const idea = document.getElementById("communityIdea").value.trim();
+ const message = document.getElementById("communityMessage");
+
+ if(!name || !idea){
+  message.textContent = "Please enter your display name and idea.";
+  return;
+ }
+
+ const card = document.createElement("article");
+ card.className = "card card-content";
+
+ const heading = document.createElement("h3");
+ heading.textContent = "🌿 " + category;
+
+ const author = document.createElement("small");
+ author.textContent = "Shared by " + name;
+
+ const description = document.createElement("p");
+ description.textContent = idea;
+
+ card.appendChild(heading);
+ card.appendChild(author);
+ card.appendChild(description);
+
+ document.getElementById("communityIdeaWall")
+  .prepend(card);
+
+ message.textContent = "Your idea has been added to this device's idea wall.";
+
+ document.getElementById("communityName").value = "";
+ document.getElementById("communityIdea").value = "";
+}
+</script>
+<section class="section" id="personal-analytics">
+ <div class="section-title">
+  <span class="tag">YOUR ENVIRONMENTAL JOURNEY</span>
+  <h2>EcoFuture Personal Dashboard</h2>
+  <p>Track your environmental learning and daily green actions.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="card card-content">
+   <h3>🌱 Green Actions</h3>
+   <h2 id="greenActionCount">0</h2>
+   <p>Actions completed in this session.</p>
+  </div>
+
+  <div class="card card-content">
+   <h3>📚 Learning Progress</h3>
+   <h2 id="learningProgress">0%</h2>
+   <p>Complete the activities below to make progress.</p>
+  </div>
+
+  <div class="card card-content">
+   <h3>🏆 Eco Points</h3>
+   <h2 id="ecoPoints">0</h2>
+   <p>Points earned through this demo.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" id="green-action-tracker">
+ <div class="section-title">
+  <span class="tag">TAKE ACTION</span>
+  <h2>My Green Action Tracker</h2>
+  <p>Mark the environmental activities you have completed.</p>
+ </div>
+
+ <div class="card card-content">
+  <label><input type="checkbox" class="ecoTask">
+   I learned something about climate change.</label>
+  <br><br>
+
+  <label><input type="checkbox" class="ecoTask">
+   I learned about biodiversity.</label>
+  <br><br>
+
+  <label><input type="checkbox" class="ecoTask">
+   I explored renewable energy.</label>
+  <br><br>
+
+  <label><input type="checkbox" class="ecoTask">
+   I learned a way to conserve water.</label>
+  <br><br>
+
+  <label><input type="checkbox" class="ecoTask">
+   I planned one action to reduce waste.</label>
+  <br><br>
+
+  <button class="navbtn" onclick="updateEcoDashboard()">
+   Update My Dashboard
+  </button>
+
+  <p id="dashboardMessage"></p>
+ </div>
+</section>
+
+<section class="section" id="eco-insights">
+ <div class="section-title">
+  <span class="tag">PERSONAL INSIGHTS</span>
+  <h2>Your Eco Insights</h2>
+ </div>
+
+ <div class="card card-content">
+  <h3>🌍 Keep Learning</h3>
+  <p id="ecoInsight">
+   Start by completing your first environmental activity.
+  </p>
+ </div>
+</section>
+
+<script>
+function updateEcoDashboard(){
+
+ const tasks = document.querySelectorAll(".ecoTask");
+
+ let completed = 0;
+
+ tasks.forEach(function(task){
+  if(task.checked){
+   completed++;
+  }
+ });
+
+ const total = tasks.length;
+ const progress = Math.round((completed / total) * 100);
+ const points = completed * 10;
+
+ document.getElementById("greenActionCount")
+  .textContent = completed;
+
+ document.getElementById("learningProgress")
+  .textContent = progress + "%";
+
+ document.getElementById("ecoPoints")
+  .textContent = points;
+
+ const insight = document.getElementById("ecoInsight");
+
+ if(completed === 0){
+  insight.textContent =
+   "Start your environmental learning journey today!";
+ }else if(completed < 3){
+  insight.textContent =
+   "Good start! Continue exploring environmental topics.";
+ }else if(completed < 5){
+  insight.textContent =
+   "Excellent progress! You are building environmental awareness.";
+ }else{
+  insight.textContent =
+   "Amazing! You completed all five activities.";
+ }
+
+ document.getElementById("dashboardMessage")
+  .textContent = "Dashboard updated successfully!";
+}
+</script>
+<section class="section" id="smart-eco-tools">
+ <div class="section-title">
+  <span class="tag">SMART ECO TOOLS</span>
+  <h2>EcoFuture Environmental Tools</h2>
+  <p>Explore simple tools to understand sustainable living.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌍 Eco-Footprint Estimator</h3>
+   <p>Explore how everyday choices can influence environmental impact.</p>
+   <a href="#eco-footprint-tool">Open Estimator →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>💧 Water Conservation Planner</h3>
+   <p>Learn practical ways to use water responsibly.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>⚡ Energy Awareness</h3>
+   <p>Discover how saving electricity supports sustainability.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>♻️ Waste Reduction Guide</h3>
+   <p>Explore reuse, recycling and responsible consumption.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="eco-footprint-tool">
+ <div class="section-title">
+  <span class="tag">INTERACTIVE ESTIMATOR</span>
+  <h2>My Eco-Footprint Learning Tool</h2>
+  <p>Choose the options that best describe a typical day.</p>
+ </div>
+
+ <div class="card card-content">
+
+  <label for="ecoTravel27">How do you usually travel?</label>
+  <select id="ecoTravel27">
+   <option value="1">Walking or cycling</option>
+   <option value="2">Public transport</option>
+   <option value="3">Private vehicle</option>
+  </select>
+
+  <br><br>
+
+  <label for="ecoEnergy27">How do you use electricity?</label>
+  <select id="ecoEnergy27">
+   <option value="1">Switch off unused appliances</option>
+   <option value="2">Sometimes save electricity</option>
+   <option value="3">Often leave appliances running</option>
+  </select>
+
+  <br><br>
+
+  <label for="ecoWaste27">How do you manage waste?</label>
+  <select id="ecoWaste27">
+   <option value="1">Reduce and reuse whenever possible</option>
+   <option value="2">Sometimes separate waste</option>
+   <option value="3">Rarely separate waste</option>
+  </select>
+
+  <br><br>
+
+  <button class="navbtn" onclick="calculateEco27()">
+   Calculate My Eco Score
+  </button>
+
+  <button class="navbtn" onclick="resetEco27()">
+   Reset
+  </button>
+
+  <div id="ecoResult27"
+   class="card card-content"
+   style="margin-top:20px"
+   aria-live="polite">
+   <h3>Your result will appear here.</h3>
+   <p>Complete the three selections above.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" id="eco-improvement27">
+ <div class="section-title">
+  <span class="tag">SMALL STEPS, BIG CHANGE</span>
+  <h2>Ways to Improve Your Eco Habits</h2>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🚲 Choose Greener Travel</h3>
+   <p>Walk, cycle or use public transport when practical.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>💡 Save Electricity</h3>
+   <p>Switch off lights and appliances when they are not needed.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>♻️ Reduce Waste</h3>
+   <p>Reuse suitable items and separate waste for recycling.</p>
+  </article>
+
+ </div>
+</section>
+
+<script>
+function calculateEco27(){
+
+ const travel = Number(
+  document.getElementById("ecoTravel27").value
+ );
+
+ const energy = Number(
+  document.getElementById("ecoEnergy27").value
+ );
+
+ const waste = Number(
+  document.getElementById("ecoWaste27").value
+ );
+
+ const score = travel + energy + waste;
+
+ let heading = "";
+ let advice = "";
+
+ if(score <= 4){
+  heading = "🌟 Eco-conscious choices!";
+  advice = "Keep practising sustainable habits and inspire others.";
+ }else if(score <= 6){
+  heading = "🌱 Good progress!";
+  advice = "Try improving one everyday habit at a time.";
+ }else{
+  heading = "🌍 More opportunities to improve!";
+  advice = "Explore greener travel, energy saving and waste reduction.";
+ }
+
+ document.getElementById("ecoResult27").innerHTML =
+  "<h3>" + heading + "</h3>" +
+  "<p><strong>Learning score: " + score +
+  " / 9</strong></p>" +
+  "<p>" + advice + "</p>";
+}
+
+function resetEco27(){
+
+ document.getElementById("ecoTravel27").selectedIndex = 0;
+ document.getElementById("ecoEnergy27").selectedIndex = 0;
+ document.getElementById("ecoWaste27").selectedIndex = 0;
+
+ document.getElementById("ecoResult27").innerHTML =
+  "<h3>Your result will appear here.</h3>" +
+  "<p>Complete the three selections above.</p>";
+}
+   </script>
+   <section class="section" id="global-innovation28">
+ <div class="section-title">
+  <span class="tag">FUTURE OF OUR PLANET</span>
+  <h2>Global Environmental Innovation Centre</h2>
+  <p>Discover technologies and ideas shaping a sustainable future.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🤖 Artificial Intelligence</h3>
+   <p>AI can help researchers study environmental patterns, monitor forests and understand climate information.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🛰️ Satellite Technology</h3>
+   <p>Earth-observation satellites help scientists study forests, oceans, land and atmospheric changes.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌞 Clean Energy Innovation</h3>
+   <p>Solar, wind and other renewable technologies support cleaner energy systems.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌾 Smart Agriculture</h3>
+   <p>Responsible irrigation, soil monitoring and sustainable farming can support food security.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🧬 Biotechnology Research</h3>
+   <p>Scientific research explores ways to protect ecosystems, improve crops and understand biodiversity.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌊 Ocean Technology</h3>
+   <p>Underwater observation systems help researchers understand marine ecosystems.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="biodiversity-research28">
+ <div class="section-title">
+  <span class="tag">LIFE ON EARTH</span>
+  <h2>Global Biodiversity Research</h2>
+  <p>Explore the importance of protecting Earth's living systems.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌳 Forest Ecosystems</h3>
+   <p>Forests provide habitats, store carbon and support the water cycle.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐅 Wildlife Conservation</h3>
+   <p>Habitat protection and scientific research help conserve threatened wildlife.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🪸 Marine Biodiversity</h3>
+   <p>Coral reefs and oceans support diverse marine life.</p>
+  </article>
+
+  <article class="card card-content">
+   <h3>🐝 Pollinator Protection</h3>
+   <p>Bees, butterflies and other pollinators play important roles in ecosystems.</p>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="nature-sound28">
+ <div class="section-title">
+  <span class="tag">NATURE EXPERIENCE</span>
+  <h2>Nature Sound Experience</h2>
+  <p>Enjoy a simple browser-generated nature-inspired sound.</p>
+ </div>
+
+ <div class="card card-content">
+  <h3>🎵 Nature Sound Demo</h3>
+  <p>This is a simple generated tone, not a real wildlife recording.</p>
+
+  <button class="navbtn" onclick="playNatureDemo28()">
+   Play Demo
+  </button>
+
+  <button class="navbtn" onclick="stopNatureDemo28()">
+   Stop Demo
+  </button>
+
+  <p id="natureSoundMessage28" aria-live="polite">
+   Sound is stopped.
+  </p>
+ </div>
+</section>
+
+<section class="section" id="innovation-resources28">
+ <div class="section-title">
+  <span class="tag">RESEARCH & DISCOVERY</span>
+  <h2>Explore Scientific Resources</h2>
+ </div>
+
+ <div class="card card-content">
+  <p><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF – Global Biodiversity Information</a></p>
+
+  <p><a href="https://www.iucnredlist.org/" target="_blank" rel="noopener">IUCN Red List – Threatened Species</a></p>
+
+  <p><a href="https://earthobservatory.nasa.gov/" target="_blank" rel="noopener">NASA Earth Observatory</a></p>
+
+  <p><a href="https://www.isro.gov.in/" target="_blank" rel="noopener">ISRO – Indian Space Research Organisation</a></p>
+
+  <p><a href="https://www.fao.org/" target="_blank" rel="noopener">FAO – Food and Agriculture Organization</a></p>
+ </div>
+</section>
+
+<script>
+let natureAudio28 = null;
+let natureOscillator28 = null;
+
+function playNatureDemo28(){
+
+ try{
+  const AudioContextClass =
+   window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioContextClass){
+   document.getElementById("natureSoundMessage28")
+    .textContent = "Audio is not supported in this browser.";
+   return;
+  }
+
+  stopNatureDemo28();
+
+  natureAudio28 = new AudioContextClass();
+  natureOscillator28 = natureAudio28.createOscillator();
+
+  const gain = natureAudio28.createGain();
+
+  natureOscillator28.type = "sine";
+  natureOscillator28.frequency.value = 440;
+  gain.gain.value = 0.025;
+
+  natureOscillator28.connect(gain);
+  gain.connect(natureAudio28.destination);
+
+  natureOscillator28.start();
+
+  document.getElementById("natureSoundMessage28")
+   .textContent = "Nature-inspired sound demo is playing.";
+
+ }catch(error){
+  document.getElementById("natureSoundMessage28")
+   .textContent = "Could not start audio in this browser.";
+ }
+}
+
+function stopNatureDemo28(){
+
+ if(natureOscillator28){
+  try{
+   natureOscillator28.stop();
+  }catch(error){}
+  natureOscillator28 = null;
+ }
+
+ if(natureAudio28){
+  natureAudio28.close();
+  natureAudio28 = null;
+ }
+
+ const message = document.getElementById("natureSoundMessage28");
+
+ if(message){
+  message.textContent = "Sound is stopped.";
+ }
+}
+</script>
+<!-- PART 29: ECOFUTURE NEXT GENERATION EXPERIENCE -->
+
+<section class="section" id="nextgen29">
+ <div class="section-title">
+  <span class="tag">THE FUTURE STARTS NOW</span>
+  <h2>EcoFuture Next-Generation Experience</h2>
+  <p>Explore a smarter, more accessible and sustainable digital world.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card card-content">
+   <h3>🌐 Immersive Earth Experience</h3>
+   <p>Explore Earth through interactive maps, satellite imagery and educational resources.</p>
+   <a href="#global-map">Explore Global Map →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🥽 Virtual Nature Exploration</h3>
+   <p>Discover virtual nature experiences and educational environments.</p>
+   <a href="https://artsandculture.google.com/" target="_blank" rel="noopener">Explore Digital Experiences →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>📊 Environmental Insights</h3>
+   <p>Explore environmental information and understand important global trends.</p>
+   <a href="#personal-analytics">Open Dashboard →</a>
+  </article>
+
+  <article class="card card-content">
+   <h3>🌱 Sustainable Future Planner</h3>
+   <p>Make a personal plan for learning and practising sustainable habits.</p>
+   <a href="#eco-footprint-tool">Open Eco Tools →</a>
+  </article>
+
+ </div>
+</section>
+
+<section class="section" id="future-planner29">
+ <div class="section-title">
+  <span class="tag">PLAN A BETTER FUTURE</span>
+  <h2>My Green Future Plan</h2>
+  <p>Choose actions you want to practise.</p>
+ </div>
+
+ <div class="card card-content">
+
+  <label>
+   <input type="checkbox" class="futureTask29">
+   Learn about climate change.
+  </label>
+  <br><br>
+
+  <label>
+   <input type="checkbox" class="futureTask29">
+   Understand biodiversity conservation.
+  </label>
+  <br><br>
+
+  <label>
+   <input type="checkbox" class="futureTask29">
+   Reduce unnecessary waste.
+  </label>
+  <br><br>
+
+  <label>
+   <input type="checkbox" class="futureTask29">
+   Learn about renewable energy.
+  </label>
+  <br><br>
+
+  <label>
+   <input type="checkbox" class="futureTask29">
+   Encourage responsible water use.
+  </label>
+  <br><br>
+
+  <button class="navbtn" onclick="updateFuturePlan29()">
+   Update My Green Plan
+  </button>
+
+  <p id="futurePlanMessage29" aria-live="polite">
+   Your future plan is waiting to begin.
+  </p>
+
+ </div>
+</section>
+
+<section class="section" id="accessibility29">
+ <div class="section-title">
+  <span class="tag">EVERYONE IS WELCOME</span>
+  <h2>Accessibility & Reading Experience</h2>
+ </div>
+
+ <div class="card card-content">
+  <h3>🔎 Reading Size Controls</h3>
+  <p>Adjust the text size of this page.</p>
+
+  <button class="navbtn" onclick="changeReadingSize29(1)">
+   A+ Increase Text
+  </button>
+
+  <button class="navbtn" onclick="changeReadingSize29(-1)">
+   A− Decrease Text
+  </button>
+
+  <button class="navbtn" onclick="resetReadingSize29()">
+   Reset Text
+  </button>
+
+  <p id="readingMessage29" aria-live="polite">
+   Reading size is normal.
+  </p>
+ </div>
+</section>
+
+<section class="section" id="ecofuture-finale29">
+ <div class="section-title">
+  <span class="tag">OUR SHARED PLANET</span>
+  <h2>Welcome to EcoFuture 4.0</h2>
+  <p>A Better Future for Our Planet.</p>
+ </div>
+
+ <div class="card card-content">
+  <h3>🌍 One Earth. One Responsibility.</h3>
+
+  <p>
+   EcoFuture is an educational environmental platform
+   designed to spread awareness, share knowledge,
+   explore innovation and encourage responsible action.
+  </p>
+
+  <p>
+   Together, we can learn about our planet and work
+   towards a cleaner, greener and healthier future.
+  </p>
+
+  <h3>Founder</h3>
+  <p><strong>Sankalp Dubey</strong></p>
+  <p>Founder, Admin and CEO — EcoFuture</p>
+
+  <button class="navbtn"
+   onclick="window.scrollTo({top:0,behavior:'smooth'})">
+   Back to Top ↑
+  </button>
+ </div>
+</section>
+
+<script>
+let readingSize29 = 100;
+
+function updateFuturePlan29(){
+
+ const tasks = document.querySelectorAll(".futureTask29");
+ let completed = 0;
+
+ tasks.forEach(function(task){
+  if(task.checked){
+   completed++;
+  }
+ });
+
+ document.getElementById("futurePlanMessage29")
+  .textContent =
+  completed + " of " + tasks.length +
+  " green goals selected. Keep learning and taking action!";
+}
+
+function changeReadingSize29(change){
+
+ readingSize29 += change * 10;
+
+ if(readingSize29 > 150){
+  readingSize29 = 150;
+ }
+
+ if(readingSize29 < 80){
+  readingSize29 = 80;
+ }
+
+ document.documentElement.style.fontSize =
+  readingSize29 + "%";
+
+ document.getElementById("readingMessage29")
+  .textContent = "Reading size: " + readingSize29 + "%";
+}
+
+function resetReadingSize29(){
+
+ readingSize29 = 100;
+
+ document.documentElement.style.fontSize = "";
+
+ document.getElementById("readingMessage29")
+  .textContent = "Reading size is normal.";
+}
+</script>
+</body>
+</html>
